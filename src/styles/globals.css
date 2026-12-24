@@ -1,0 +1,1210 @@
+@import "tailwindcss";
+@source not "../../dist";
+
+:root,
+[data-accent="glacier"] {
+  --bg: rgb(244 246 249);
+  --surface: rgb(255 255 255);
+  --surface-2: rgb(233 238 245);
+  --surface-3: rgb(220 227 238);
+  --ink: rgb(15 23 42);
+  --ink-2: rgb(71 85 105);
+  --ink-3: rgb(148 163 184);
+  --accent: rgb(37 99 235);
+  --accent-fg: rgb(255 255 255);
+  --scrim: rgb(15 23 42 / 0.34);
+  --ok: rgb(5 150 105);
+  --ok-soft: rgb(230 246 239);
+  --warn: rgb(180 83 9);
+  --warn-soft: rgb(254 243 220);
+  --danger: rgb(220 38 38);
+  --danger-soft: rgb(254 232 232);
+  --promo: rgb(225 29 72);
+  --promo-soft: rgb(255 241 242);
+  --promo-fg: rgb(255 255 255);
+  --gold: rgb(217 119 6);
+  --gold-soft: rgb(254 249 231);
+  --gold-fg: rgb(255 255 255);
+  --violet: rgb(109 40 217);
+  --violet-soft: rgb(245 243 255);
+  --violet-fg: rgb(255 255 255);
+  --mint: rgb(13 148 136);
+  --mint-soft: rgb(240 253 250);
+  --mint-fg: rgb(255 255 255);
+  --toast-bg: rgb(255 255 255);
+  --toast-fg: rgb(15 23 42);
+  --toast-border: rgb(205 217 234);
+  color-scheme: light;
+  accent-color: var(--accent);
+}
+
+[data-accent="mono"] {
+  --bg: rgb(245 245 247);
+  --surface: rgb(255 255 255);
+  --surface-2: rgb(235 235 237);
+  --surface-3: rgb(223 223 226);
+  --ink: rgb(29 29 31);
+  --ink-2: rgb(110 110 115);
+  --ink-3: rgb(161 161 166);
+  --accent: rgb(29 29 31);
+  --accent-fg: rgb(255 255 255);
+  --toast-bg: rgb(255 255 255);
+  --toast-fg: rgb(29 29 31);
+  --toast-border: rgb(212 212 217);
+}
+
+[data-theme="dark"] {
+  --scrim: rgb(0 0 0 / 0.64);
+  --ok: rgb(52 211 153);
+  --ok-soft: rgb(16 42 34);
+  --warn: rgb(251 191 36);
+  --warn-soft: rgb(43 33 16);
+  --danger: rgb(248 113 113);
+  --danger-soft: rgb(45 21 24);
+  --promo: rgb(251 113 133);
+  --promo-soft: rgb(59 18 32);
+  --promo-fg: rgb(10 10 11);
+  --gold: rgb(251 191 36);
+  --gold-soft: rgb(51 34 8);
+  --gold-fg: rgb(10 10 11);
+  --violet: rgb(167 139 250);
+  --violet-soft: rgb(37 23 69);
+  --violet-fg: rgb(10 10 11);
+  --mint: rgb(45 212 191);
+  --mint-soft: rgb(15 46 44);
+  --mint-fg: rgb(10 10 11);
+  color-scheme: dark;
+}
+
+[data-theme="dark"][data-accent="glacier"] {
+  --bg: rgb(11 15 23);
+  --surface: rgb(19 25 36);
+  --surface-2: rgb(28 36 51);
+  --surface-3: rgb(40 50 68);
+  --ink: rgb(248 250 252);
+  --ink-2: rgb(148 163 184);
+  --ink-3: rgb(100 116 139);
+  --accent: rgb(59 130 246);
+  --accent-fg: rgb(255 255 255);
+  --toast-bg: rgb(34 44 63);
+  --toast-fg: rgb(248 250 252);
+  --toast-border: rgb(56 71 96);
+}
+
+[data-theme="dark"][data-accent="mono"] {
+  --bg: rgb(10 10 11);
+  --surface: rgb(20 20 22);
+  --surface-2: rgb(30 30 33);
+  --surface-3: rgb(44 44 48);
+  --ink: rgb(245 245 247);
+  --ink-2: rgb(161 161 166);
+  --ink-3: rgb(110 110 115);
+  --accent: rgb(245 245 247);
+  --accent-fg: rgb(10 10 11);
+  --toast-bg: rgb(37 37 41);
+  --toast-fg: rgb(245 245 247);
+  --toast-border: rgb(60 60 66);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-scrim: var(--scrim);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-promo: var(--promo);
+  --color-promo-soft: var(--promo-soft);
+  --color-promo-fg: var(--promo-fg);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-fg: var(--gold-fg);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-fg: var(--violet-fg);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-fg: var(--mint-fg);
+  --color-toast-bg: var(--toast-bg);
+  --color-toast-fg: var(--toast-fg);
+  --color-toast-border: var(--toast-border);
+
+  --radius-card-lg: 28px;
+  --radius-card-xl: 34px;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular",
+    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC",
+    ui-monospace, monospace;
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+code,
+kbd,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: background-color 350ms var(--ease-atelier), color 350ms var(--ease-atelier);
+  }
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.forma-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.forma-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog.forma-sheet {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  margin: auto auto 12px;
+  max-width: min(32rem, calc(100vw - 1.5rem));
+  width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+
+@media (min-width: 640px) {
+  dialog.forma-sheet {
+    margin-bottom: 16px;
+  }
+}
+
+dialog.forma-sheet:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.forma-sheet::backdrop {
+  background-color: var(--scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.forma-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.forma-sheet {
+    opacity: 0;
+    translate: 0 calc(100% + 24px);
+    transition:
+      opacity 260ms var(--ease-atelier),
+      translate 380ms var(--ease-out-expo),
+      overlay 380ms allow-discrete,
+      display 380ms allow-discrete;
+  }
+
+  dialog.forma-sheet[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    dialog.forma-sheet[open] {
+      opacity: 0;
+      translate: 0 calc(100% + 24px);
+    }
+  }
+
+  dialog.forma-sheet::backdrop {
+    opacity: 0;
+    transition:
+      opacity 300ms var(--ease-atelier),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+
+  dialog.forma-sheet[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.forma-sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @keyframes forma-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(2.05);
+      opacity: 0;
+    }
+  }
+
+  @keyframes forma-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+.forma-pulse-ring {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-pulse-ring {
+    animation: forma-pulse 1.8s var(--ease-atelier) infinite;
+  }
+
+  .forma-spinner {
+    animation: forma-spin var(--forma-spin-duration, 700ms) linear infinite;
+  }
+}
+
+/* Forma Motion System */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes forma-panel-in-motion {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.992;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  .forma-panel-in {
+    animation: forma-panel-in-motion 320ms var(--ease-out-expo) backwards;
+  }
+
+  @keyframes forma-spring-pop {
+    0% {
+      scale: 0.84;
+      opacity: 0.5;
+    }
+    65% {
+      scale: 1.04;
+      opacity: 1;
+    }
+    100% {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+
+  .forma-spring-pop {
+    animation: forma-spring-pop 320ms var(--ease-spring) backwards;
+  }
+
+  @keyframes forma-pop-in-motion {
+    from {
+      opacity: 0;
+      scale: 0.96;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .forma-pop-in {
+    animation: forma-pop-in-motion 240ms var(--ease-spring) backwards;
+  }
+
+  @keyframes forma-toast-drop-motion {
+    from {
+      opacity: 0;
+      translate: 0 -16px;
+      scale: 0.94;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes forma-toast-leave-motion {
+    from {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 0 -10px;
+      scale: 0.96;
+    }
+  }
+
+  .forma-toast-drop {
+    animation: forma-toast-drop-motion 280ms var(--ease-spring) both;
+  }
+
+  .forma-toast-leave {
+    animation: forma-toast-leave-motion 180ms var(--ease-out-expo) forwards;
+  }
+}
+
+/* Minimal expressive SVG-face toast choreography */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes forma-mood-in {
+    from {
+      opacity: 0;
+      translate: 0 -18px;
+      scale: 0.84;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes forma-mood-out {
+    from {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 0 -12px;
+      scale: 0.88;
+    }
+  }
+
+  @keyframes forma-eye-blink {
+    0%,
+    44%,
+    50%,
+    100% {
+      transform: scaleY(1);
+    }
+    47% {
+      transform: scaleY(0.12);
+    }
+  }
+
+  @keyframes forma-face-hop {
+    0% {
+      transform: translateY(3px) scale(0.88);
+    }
+    45% {
+      transform: translateY(-2.5px) scale(1.06);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes forma-face-look {
+    0%,
+    20%,
+    100% {
+      transform: translateX(0);
+    }
+    40%,
+    55% {
+      transform: translateX(1.6px);
+    }
+    75%,
+    85% {
+      transform: translateX(-1.4px);
+    }
+  }
+
+  @keyframes forma-face-tilt {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-10deg);
+    }
+    60% {
+      transform: rotate(7deg);
+    }
+  }
+
+  @keyframes forma-face-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-2.5px);
+    }
+    45% {
+      transform: translateX(2.5px);
+    }
+    70% {
+      transform: translateX(-1.5px);
+    }
+  }
+
+  .forma-mood-in {
+    animation: forma-mood-in 380ms var(--ease-spring) both;
+  }
+
+  .forma-mood-out {
+    animation: forma-mood-out 200ms var(--ease-out-expo) forwards;
+  }
+
+  .forma-eye-blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: forma-eye-blink 2.8s ease-in-out infinite;
+  }
+
+  .forma-face-hop {
+    transform-origin: center;
+    animation: forma-face-hop 460ms var(--ease-out-expo) both;
+  }
+
+  .forma-face-look {
+    animation: forma-face-look 2.6s ease-in-out infinite;
+  }
+
+  .forma-face-tilt {
+    transform-origin: center;
+    animation: forma-face-tilt 520ms var(--ease-out-expo) both;
+  }
+
+  .forma-face-shake {
+    animation: forma-face-shake 380ms ease-in-out both;
+  }
+
+  @keyframes forma-toast-progress {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  .forma-toast-progress {
+    transform-origin: left center;
+    animation-name: forma-toast-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes forma-progress-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(260%);
+    }
+  }
+}
+
+.forma-progress-indeterminate {
+  width: 38%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-progress-indeterminate {
+    animation: forma-progress-slide 1.5s var(--ease-atelier) infinite;
+  }
+
+  @keyframes forma-check-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+.forma-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-check-draw {
+    animation: forma-check-draw 240ms var(--ease-out-expo) both;
+  }
+
+  @keyframes forma-wave-live {
+    0%,
+    100% {
+      transform: scaleY(0.84);
+    }
+    50% {
+      transform: scaleY(1.16);
+    }
+  }
+
+  .forma-wave-live {
+    transform-origin: center;
+    animation: forma-wave-live 460ms ease-in-out infinite;
+  }
+
+  @keyframes forma-skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.48;
+    }
+  }
+
+  .forma-skeleton-pulse {
+    animation: forma-skeleton-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+/* Native Range Slider — WebKit & Firefox separated */
+input[type="range"].forma-slider {
+  --slider-track-size: 12px;
+  --slider-thumb-size: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].forma-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+input[type="range"].forma-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].forma-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].forma-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 3px solid var(--surface);
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+input[type="range"].forma-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].forma-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].forma-slider::-moz-range-thumb {
+  inline-size: calc(var(--slider-thumb-size) - 6px);
+  block-size: calc(var(--slider-thumb-size) - 6px);
+  border: 3px solid var(--surface);
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="range"].forma-slider::-webkit-slider-thumb {
+    transition: transform 160ms var(--ease-out-expo), background-color 250ms var(--ease-atelier);
+  }
+
+  input[type="range"].forma-slider:enabled:active::-webkit-slider-thumb {
+    transform: scale(1.16);
+  }
+
+  input[type="range"].forma-slider::-moz-range-thumb {
+    transition: transform 160ms var(--ease-out-expo), background-color 250ms var(--ease-atelier);
+  }
+
+  input[type="range"].forma-slider:enabled:active::-moz-range-thumb {
+    transform: scale(1.16);
+  }
+}
+
+/* Dual-thumb Range Slider — WebKit & Firefox separated */
+input[type="range"].forma-range-dual {
+  --dual-thumb-size: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+input[type="range"].forma-range-dual:disabled {
+  cursor: not-allowed;
+}
+
+input[type="range"].forma-range-dual::-webkit-slider-runnable-track {
+  block-size: 12px;
+  border: 0;
+  background: transparent;
+}
+
+input[type="range"].forma-range-dual::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  inline-size: var(--dual-thumb-size);
+  block-size: var(--dual-thumb-size);
+  margin-block-start: -5px;
+  border: 3px solid var(--surface);
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+input[type="range"].forma-range-dual:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input[type="range"].forma-range-dual:focus-visible {
+  outline: none;
+}
+
+input[type="range"].forma-range-dual:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="range"].forma-range-dual::-moz-range-track {
+  block-size: 12px;
+  border: 0;
+  background: transparent;
+}
+
+input[type="range"].forma-range-dual::-moz-range-thumb {
+  pointer-events: auto;
+  inline-size: calc(var(--dual-thumb-size) - 6px);
+  block-size: calc(var(--dual-thumb-size) - 6px);
+  border: 3px solid var(--surface);
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+input[type="range"].forma-range-dual:disabled::-moz-range-thumb {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input[type="range"].forma-range-dual:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="range"].forma-range-dual::-webkit-slider-thumb {
+    transition: transform 160ms var(--ease-out-expo), background-color 250ms var(--ease-atelier);
+  }
+
+  input[type="range"].forma-range-dual:enabled:active::-webkit-slider-thumb {
+    transform: scale(1.16);
+  }
+
+  input[type="range"].forma-range-dual::-moz-range-thumb {
+    transition: transform 160ms var(--ease-out-expo), background-color 250ms var(--ease-atelier);
+  }
+
+  input[type="range"].forma-range-dual:enabled:active::-moz-range-thumb {
+    transform: scale(1.16);
+  }
+}
+
+/* Command Palette native <dialog> */
+dialog.forma-command {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  margin: clamp(48px, 12vh, 120px) auto auto;
+  width: calc(100vw - 1.5rem);
+  max-width: min(36rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 6rem);
+  overflow: hidden;
+}
+
+dialog.forma-command:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.forma-command::backdrop {
+  background-color: var(--scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.forma-command[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.forma-command {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -10px;
+    transition:
+      opacity 180ms var(--ease-out-expo),
+      scale 220ms var(--ease-out-expo),
+      translate 220ms var(--ease-out-expo),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  dialog.forma-command[open] {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    dialog.forma-command[open] {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 -10px;
+    }
+  }
+
+  dialog.forma-command::backdrop {
+    opacity: 0;
+    transition:
+      opacity 180ms var(--ease-atelier),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  dialog.forma-command[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.forma-command[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Radio inner dot spring pop */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes forma-radio-pop {
+    from {
+      scale: 0;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  .forma-radio-dot {
+    animation: forma-radio-pop 220ms var(--ease-spring) both;
+  }
+}
+
+/* Side Drawer native <dialog> */
+dialog.forma-drawer {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  margin: 12px 12px 12px auto;
+  height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 24px);
+  width: min(26rem, calc(100vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  overflow: hidden;
+}
+
+dialog.forma-drawer.forma-drawer-left {
+  margin: 12px auto 12px 12px;
+}
+
+dialog.forma-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.forma-drawer::backdrop {
+  background-color: var(--scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.forma-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.forma-drawer {
+    opacity: 0;
+    translate: calc(100% + 24px) 0;
+    transition:
+      opacity 260ms var(--ease-atelier),
+      translate 380ms var(--ease-out-expo),
+      overlay 380ms allow-discrete,
+      display 380ms allow-discrete;
+  }
+
+  dialog.forma-drawer.forma-drawer-left {
+    translate: calc(-100% - 24px) 0;
+  }
+
+  dialog.forma-drawer[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    dialog.forma-drawer[open] {
+      opacity: 0;
+      translate: calc(100% + 24px) 0;
+    }
+
+    dialog.forma-drawer.forma-drawer-left[open] {
+      opacity: 0;
+      translate: calc(-100% - 24px) 0;
+    }
+  }
+
+  dialog.forma-drawer::backdrop {
+    opacity: 0;
+    transition:
+      opacity 300ms var(--ease-atelier),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+
+  dialog.forma-drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.forma-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Circular toast countdown ring */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes forma-ring-drain {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 63;
+    }
+  }
+
+  .forma-toast-ring {
+    stroke-dasharray: 63;
+    stroke-dashoffset: 0;
+    animation-name: forma-ring-drain;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+}
+
+/* Centered Confirm Dialog native <dialog> */
+dialog.forma-dialog {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  margin: auto;
+  width: calc(100vw - 1.5rem);
+  max-width: min(26rem, calc(100vw - 1.5rem));
+  overflow: hidden;
+}
+
+dialog.forma-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.forma-dialog::backdrop {
+  background-color: var(--scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.forma-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.forma-dialog {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 16px;
+    transition:
+      opacity 220ms var(--ease-out-expo),
+      scale 300ms var(--ease-out-expo),
+      translate 300ms var(--ease-out-expo),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+
+  dialog.forma-dialog[open] {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    dialog.forma-dialog[open] {
+      opacity: 0;
+      scale: 0.92;
+      translate: 0 16px;
+    }
+  }
+
+  dialog.forma-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 240ms var(--ease-atelier),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+
+  dialog.forma-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.forma-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   FormaLoader & Page/Route Transition Motion
+   ========================================================================== */
+@keyframes forma-loader-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) scale(0.82);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-5px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes forma-loader-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes forma-loader-iso {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes forma-page-in-motion {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.994;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes forma-route-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.forma-page-in {
+  animation: forma-panel-in-fade 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-page-in {
+    animation: forma-page-in-motion 360ms var(--ease-out-expo) both;
+  }
+
+  .forma-loader-dot {
+    animation: forma-loader-dot 1.1s var(--ease-atelier) infinite;
+  }
+
+  .forma-loader-bar {
+    transform-origin: center;
+    animation: forma-loader-bar 960ms var(--ease-atelier) infinite;
+  }
+
+  .forma-loader-orbit {
+    animation: forma-spin 1.25s linear infinite;
+  }
+
+  .forma-loader-iso {
+    animation: forma-loader-iso 1.2s var(--ease-atelier) infinite;
+  }
+
+  .forma-route-bar {
+    transform-origin: left center;
+    animation: forma-route-sweep 420ms var(--ease-out-expo) forwards;
+  }
+
+  ::view-transition-old(root) {
+    animation: forma-panel-in-fade 160ms var(--ease-atelier) reverse both;
+  }
+
+  ::view-transition-new(root) {
+    animation: forma-page-in-motion 280ms var(--ease-out-expo) both;
+  }
+}
+
+/* Use transform for tactile feedback so positioned controls keep their offsets. */
+@media (prefers-reduced-motion: no-preference) {
+  .forma-action,
+  .forma-lift {
+    transition: background-color 180ms var(--ease-atelier),
+      color 180ms var(--ease-atelier), opacity 160ms var(--ease-snappy),
+      border-color 180ms var(--ease-atelier), transform 220ms var(--ease-spring);
+  }
+
+  .forma-action > :is(svg:not(.absolute), .forma-action-icon) {
+    transition: translate 200ms var(--ease-spring), rotate 240ms var(--ease-spring);
+  }
+
+  @media (hover: hover) {
+    .forma-action:where(:hover:not(:disabled, [aria-disabled="true"])),
+    .forma-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    .forma-action:where(:hover:not(:disabled, [aria-disabled="true"])) > :is(svg:not(.absolute), .forma-action-icon) {
+      translate: 0 -1px;
+    }
+  }
+
+  .forma-action:where(:active:not(:disabled, [aria-disabled="true"])) {
+    transform: scale(0.96);
+    transition-duration: 100ms;
+  }
+
+  .forma-field {
+    transition: background-color 220ms var(--ease-atelier),
+      outline-color 180ms var(--ease-snappy), outline-offset 180ms var(--ease-snappy);
+  }
+
+  .forma-field:focus-within {
+    outline-offset: 2px;
+  }
+
+  .forma-slider:enabled:hover::-webkit-slider-thumb,
+  .forma-range-dual:enabled:hover::-webkit-slider-thumb {
+    transform: scale(1.08);
+  }
+
+  .forma-slider:enabled:hover::-moz-range-thumb,
+  .forma-range-dual:enabled:hover::-moz-range-thumb {
+    transform: scale(1.08);
+  }
+}

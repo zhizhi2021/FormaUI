@@ -1,0 +1,141 @@
+# Forma public API
+
+Import named exports from `./components/forma` inside `src/`.
+
+## foundations
+
+- `FormaHeading` — Render a heading with a consistent type scale
+- `FormaText` — Style body and supporting text
+- `FlatCard` — Group content with a title, action and footer
+- `FormaGrid` — Arrange responsive columns
+- `FormaSection` — Group a titled section and its content
+- `FormaSplit` — Pair panels at a fixed ratio
+- `FormaStack` — Space a sequence of elements
+- `FlatDivider` — Separate adjacent content
+- `FlatKbd` — Label a keyboard shortcut
+- `StatusBadge` — Show a semantic state with optional dot
+- `FlatSkeleton` — Reserve space while content loads
+- `FormaLoader` — Indicate indeterminate work
+
+## sculpted
+
+- `NotchCard` — Carve a recess for a corner action
+- `FolderTabsCard` — Switch content with folder tabs
+- `LiquidBridgeCard` — Join two surfaces with a curved bridge
+- `TicketPassCard` — Frame a pass with ticket cutouts
+- `SculptedAccordion` — Expand and collapse grouped details
+- `CornerDockCard` — Nest controls in a corner dock
+- `ArchDockCard` — Frame a dock with an arch
+- `LShapeBentoCard` — Fit panels into an L-shaped layout
+- `StampEdgeCard` — Give a panel a perforated edge
+- `SquircleDialCard` — Frame a dial in a rounded square
+- `TriBridgeCluster` — Link three elements with curved connectors
+- `RibbonNotchCard` — Integrate a ribbon into a recessed edge
+- `SplitPillCard` — Divide a capsule into two regions
+- `BookmarkTabCard` — Mark a card with a bookmark tab
+- `VaultFolderStack` — Layer folders to organize collections
+
+## forms
+
+- `PillButton` — Trigger an action with optional loading feedback
+- `SegmentedControl` — Select one of several inline options
+- `SculptedSwitch` — Toggle a binary preference
+- `FlatInput` — Collect single-line text with help or error text
+- `FlatSlider` — Select a scalar value
+- `FlatSelect` — Choose an option from a dropdown
+- `SculptedCheckbox` — Toggle a selection independently
+- `SculptedRadioGroup` — Choose one labeled option
+- `FlatTagInput` — Edit a set of text tags
+- `SculptedFileDropzone` — Accept dropped or selected files
+- `FlatOtpInput` — Enter a multi-digit verification code
+- `FlatRating` — Collect a rating
+- `FlatCopyPill` — Copy a value to the clipboard
+- `FlatSplitButton` — Pair a primary action with alternatives
+- `SculptedColorSwatch` — Display selectable color samples
+- `FlatRangeSlider` — Set lower and upper bounds
+- `SculptedNumberInput` — Adjust a number in steps
+- `CapsuleToggleGroup` — Toggle capsule-shaped choices
+- `SculptedDateRange` — Choose a date interval
+- `FlatMentionInput` — Insert mentions into text
+- `FlatFilterBar` — Combine search and filter controls
+- `FlatTextarea` — Collect multiline text
+- `FlatPasswordInput` — Enter a password with visibility control
+- `FlatMultiSelect` — Choose several dropdown options
+- `FlatTimePicker` — Select a time of day
+- `FlatColorPicker` — Pick a color value
+- `FlatTransfer` — Move items between lists
+
+## data
+
+- `PillBarChart` — Compare weekly and monthly bar series
+- `SegmentedRingCard` — Show proportions in a segmented ring
+- `RollingCounter` — Animate changes to a numeric total
+- `SculptedCalendarStrip` — Browse dates with event markers
+- `FlatDataTable` — Render typed rows and sortable columns
+- `SculptedTimeline` — Order events chronologically
+- `SculptedProgressRing` — Show circular completion
+- `SculptedEmptyState` — Explain an empty result and next action
+- `SculptedMetricBar` — Compare metrics along a track
+- `SculptedSparklineCard` — Pair a metric with a compact trend
+- `SculptedHeatmap` — Encode intensity in a cell grid
+- `FlatCompareCard` — Compare values side by side
+- `SculptedRadialBar` — Compare metrics on circular tracks
+- `SculptedKanbanLane` — Group task cards by stage
+- `SculptedTreeView` — Expand a hierarchy of nodes
+- `FlatCodeBlock` — Display formatted source text
+- `SculptedGaugeBar` — Position a reading on a gauge
+- `FlatDiffViewer` — Compare removed and added lines
+- `FlatDescriptionList` — Pair field labels with values
+- `FlatProgressBar` — Show linear completion
+
+## navigation
+
+- `SculptedStepper` — Indicate the active workflow step
+- `FlatPagination` — Navigate result pages
+- `SculptedBreadcrumb` — Trace the current hierarchy
+- `StepPillDock` — Navigate steps in a capsule dock
+- `NotchedFabDock` — Place a floating action in a navigation recess
+- `FlatSidebarNav` — Navigate grouped sidebar links
+- `FlatResizableSplit` — Resize adjacent panes
+- `FlatBackToTop` — Return to the start of a scroll area
+
+## overlays
+
+- `FlatSheet` — Present actions in a bottom dialog
+- `FlatToastViewport` — Render transient toast messages
+- `FlatTooltip` — Explain a focused or hovered control
+- `FlatCommandPalette` — Search and execute commands
+- `FlatPopoverMenu` — Anchor a menu to its trigger
+- `FlatAlertBanner` — Announce an inline warning or update
+- `FlatDrawer` — Reveal a side panel
+- `SculptedNotificationCenter` — Browse notifications
+- `FlatConfirmDialog` — Request confirmation before acting
+- `FlatModal` — Present a modal task
+- `FlatContextMenu` — Offer contextual actions on right click
+- `FlatHoverCard` — Preview details beside a trigger
+- `FormaLoadingOverlay` — Cover a busy region with a loader
+
+## media
+
+- `WaveformBar` — Visualize an audio waveform
+- `FlatAvatar` — Identify a person by picture or initials
+- `SculptedAvatarStack` — Group overlapping participant avatars
+- `PillCarousel` — Browse a slide collection
+- `SculptedMediaPlayer` — Control media playback
+- `FlatImageLightbox` — Inspect an enlarged image
+- `FormaIllustration` — Render a named vector scene
+
+## rewards
+
+- `SculptedPricingCard` — Present a plan and its benefits
+- `SculptedCreditCard` — Display payment card details
+- `SculptedCouponCard` — Present a redeemable offer
+- `SculptedCheckInStreak` — Track consecutive daily check-ins
+- `SculptedReferralCard` — Share an invitation and its reward
+- `SculptedGiftPackCard` — Show gift milestones and progress
+- `SculptedPromoBanner` — Highlight a timed campaign and call to action
+
+## hooks
+
+- `useFormaTheme` — Persist accent and light or dark mode on the document
+- `useFormaToast` — Manage toast items for FlatToastViewport

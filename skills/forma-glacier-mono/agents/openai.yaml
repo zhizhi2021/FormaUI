@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forma Glacier & Mono"
+  short_description: "Compose and review flat Forma React interfaces"
+  default_prompt: "Use $forma-glacier-mono to build a token-based Forma interface."
