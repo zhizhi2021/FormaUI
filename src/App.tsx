@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FoundationsShowcase } from "./FoundationsShowcase";
+import { KineticEffectsShowcase } from "./KineticEffectsShowcase";
 import { RewardsShowcase } from "./RewardsShowcase";
 import {
   ArchDockCard,
@@ -133,6 +134,7 @@ import {
 
 type DemoCategory =
   | "all"
+  | "kinetic"
   | "foundations"
   | "rewards"
   | "sculpted"
@@ -142,6 +144,7 @@ type DemoCategory =
 
 const CATEGORY_OPTIONS = [
   { value: "all" as const, label: "全部" },
+  { value: "kinetic" as const, label: "动效与特效" },
   { value: "foundations" as const, label: "基础规范" },
   { value: "rewards" as const, label: "奖励与推广" },
   { value: "sculpted" as const, label: "异形容器" },
@@ -1228,6 +1231,7 @@ export default function App({
     setBrandHex("#2563EB");
     setAssignedIds(["p1", "p2"]);
     setModalOpen(false);
+    setConfirmOpen(false);
     setSidebarId("overview");
     push({
       tone: "ok",
@@ -1551,7 +1555,7 @@ export default function App({
               产品运行总览
             </h1>
             <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-ink-2">
-              全站采用 100% 扁平零阴影架构，严格遵循同心圆角（R_out = R_in + gap）；覆盖 109 个零依赖组件。
+              全站采用 100% 扁平零阴影架构，严格遵循同心圆角（R_out = R_in + gap）；覆盖 123 个组件与完整动效转场体系。
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -1581,25 +1585,27 @@ export default function App({
           tone="accent"
           emphasis="surface"
           badgeLabel="NEW"
-          title="组件库已完备扩展至 109 个（基础规范 · 等轴测插画 · 加载与转场 · 奖励推广套件）"
-          description="已涵盖基础原子与布局、12 场景等轴测纯扁平插画（FormaIllustration）、5 种纯扁平加载动画（FormaLoader）、完整边缘滑入抽屉与 View Transitions，以及珊瑚红/鎏金/电光紫/翡翠 5 款奖励推广组件。"
+          title="组件库已完备扩展至 123 个（含方向视图转场 / 阶梯入场 / 侧栏平移 / 3D 地球 / 无限环 / 流动波面 / 本地二维码）"
+          description="已全面沉淀 UI 切换交互动效（FormaViewTransition · FormaStaggerItem · 零闪烁弹窗与抽屉 · 平滑侧栏伸缩 · 弹性下拉翻转）、3D 微点阵交互雕塑、动态角饰与本地离线真二维码。"
           action={
             <PillButton
               variant="secondary"
               size="sm"
               onClick={() => {
-                setCategory("foundations");
+                setCategory("kinetic");
                 window.requestAnimationFrame(() =>
                   document
-                    .getElementById("foundations-spec")
+                    .getElementById("kinetic-effects-showcase")
                     ?.scrollIntoView({ behavior: "smooth", block: "start" })
                 );
               }}
             >
-              查看基础规范
+              查看动效特效
             </PillButton>
           }
         />
+
+        {show("kinetic") && <KineticEffectsShowcase />}
 
         {show("foundations") && (
           <FoundationsShowcase

@@ -65,8 +65,8 @@ export function FlatCard({
         RADIUS_CLASS[radius],
         PADDING_CLASS[padding],
         interactive
-          ? "cursor-pointer hover:bg-surface-2 motion-safe:transition-[background-color,transform,translate,scale,rotate] motion-safe:duration-300 motion-safe:ease-spring hover:motion-safe:-translate-y-0.5 active:motion-safe:scale-[0.985]"
-          : "motion-safe:transition-colors motion-safe:duration-300 motion-safe:ease-atelier",
+          ? "cursor-pointer hover:bg-surface-2 transition-[background-color,transform,translate,scale,rotate] duration-300 ease-spring hover:-translate-y-0.5 active:scale-[0.985]"
+          : "transition-colors duration-300 ease-atelier",
         className,
       ]
         .filter(Boolean)

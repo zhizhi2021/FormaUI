@@ -127,7 +127,7 @@ export function SegmentedControl<T extends string>({
           className={[
             "pointer-events-none absolute top-1 bottom-1 rounded-full bg-surface",
             measured
-              ? "motion-safe:transition-[left,width] motion-safe:duration-350 motion-safe:ease-spring"
+              ? "transition-[left,width] duration-350 ease-spring"
               : "",
           ].join(" ")}
         />

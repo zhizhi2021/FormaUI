@@ -33,16 +33,78 @@ export function SculptedNotificationCenter({
   const visible =
     filter === "unread" ? items.filter((item) => !item.read) : items;
 
+  const lang = typeof document !== "undefined" ? document.documentElement.lang : "zh-CN";
+  const ui =
+    lang === "en-US"
+      ? {
+          filterAria: "Filter notifications",
+          all: `All ${items.length}`,
+          unread: `Unread ${unreadCount}`,
+          markAllRead: "Mark all read",
+          emptyUnread: "No unread notifications",
+          emptyAll: "No notifications yet",
+          emptyDesc: "You're all caught up.",
+          listAria: "Notifications",
+          unreadBadge: "Unread",
+          markUnread: "Mark unread",
+          markRead: "Read",
+          deleteAria: (t: string) => `Dismiss ${t}`,
+        }
+      : lang === "ru-RU"
+      ? {
+          filterAria: "Фильтр уведомлений",
+          all: `Все ${items.length}`,
+          unread: `Новые ${unreadCount}`,
+          markAllRead: "Прочитать все",
+          emptyUnread: "Нет непрочитанных уведомлений",
+          emptyAll: "Список уведомлений пуст",
+          emptyDesc: "Все уведомления просмотрены.",
+          listAria: "Список уведомлений",
+          unreadBadge: "Непрочитано",
+          markUnread: "Непрочитано",
+          markRead: "Прочитано",
+          deleteAria: (t: string) => `Удалить ${t}`,
+        }
+      : lang === "zh-TW"
+      ? {
+          filterAria: "篩選通知",
+          all: `全部 ${items.length}`,
+          unread: `未讀 ${unreadCount}`,
+          markAllRead: "全部已讀",
+          emptyUnread: "沒有未讀通知",
+          emptyAll: "通知列表為空",
+          emptyDesc: "所有動態皆已處理完畢。",
+          listAria: "通知列表",
+          unreadBadge: "未讀",
+          markUnread: "標為未讀",
+          markRead: "已讀",
+          deleteAria: (t: string) => `刪除通知 ${t}`,
+        }
+      : {
+          filterAria: "筛选通知",
+          all: `全部 ${items.length}`,
+          unread: `未读 ${unreadCount}`,
+          markAllRead: "全部已读",
+          emptyUnread: "没有未读通知",
+          emptyAll: "通知列表为空",
+          emptyDesc: "所有动态都已处理完毕。",
+          listAria: "通知列表",
+          unreadBadge: "未读",
+          markUnread: "标为未读",
+          markRead: "已读",
+          deleteAria: (t: string) => `删除通知 ${t}`,
+        };
+
   return (
     <div className={`space-y-4 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SegmentedControl<"all" | "unread">
-          ariaLabel="筛选通知"
+          ariaLabel={ui.filterAria}
           value={filter}
           onChange={setFilter}
           options={[
-            { value: "all", label: `全部 ${items.length}` },
-            { value: "unread", label: `未读 ${unreadCount}` },
+            { value: "all", label: ui.all },
+            { value: "unread", label: ui.unread },
           ]}
         />
 
@@ -52,7 +114,7 @@ export function SculptedNotificationCenter({
             onClick={onMarkAllRead}
             className="forma-action cursor-pointer rounded-full px-3 py-1 text-xs font-semibold text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            全部已读
+            {ui.markAllRead}
           </button>
         )}
       </div>
@@ -60,11 +122,11 @@ export function SculptedNotificationCenter({
       {visible.length === 0 ? (
         <SculptedEmptyState
           compact
-          title={filter === "unread" ? "没有未读通知" : "通知列表为空"}
-          description="所有动态都已处理完毕。"
+          title={filter === "unread" ? ui.emptyUnread : ui.emptyAll}
+          description={ui.emptyDesc}
         />
       ) : (
-        <ul className="space-y-2.5" aria-label="通知列表">
+        <ul className="space-y-2.5" aria-label={ui.listAria}>
           {visible.map((item) => (
             <li
               key={item.id}
@@ -77,7 +139,7 @@ export function SculptedNotificationCenter({
                 <div className="flex min-w-0 items-center gap-2">
                   {!item.read && (
                     <span
-                      aria-label="未读"
+                      aria-label={ui.unreadBadge}
                       className="forma-spring-pop h-2 w-2 shrink-0 rounded-full bg-accent"
                     />
                   )}
@@ -113,11 +175,11 @@ export function SculptedNotificationCenter({
                     onClick={() => onToggleRead(item.id)}
                     className="forma-action cursor-pointer rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    {item.read ? "标为未读" : "已读"}
+                    {item.read ? ui.markUnread : ui.markRead}
                   </button>
                   <button
                     type="button"
-                    aria-label={`删除通知 ${item.title}`}
+                    aria-label={ui.deleteAria(item.title)}
                     onClick={() => onRemove(item.id)}
                     className="grid h-6 w-6 forma-action cursor-pointer place-items-center rounded-full bg-surface text-ink-3 hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >

@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -31,15 +32,69 @@ export function FlatPopoverMenu({
   trigger,
   items,
   align = "right",
-  triggerLabel = "打开菜单",
+  triggerLabel,
   triggerClassName = "",
   className = "",
 }: FlatPopoverMenuProps) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [resolvedAlign, setResolvedAlign] = useState<"left" | "right">(align);
+  const [openUp, setOpenUp] = useState(false);
+  const [shiftX, setShiftX] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const menuId = useId();
+
+  if (open && !mounted) {
+    setMounted(true);
+  }
+
+  useEffect(() => {
+    if (open || !mounted) return;
+    const timer = window.setTimeout(() => setMounted(false), 130);
+    return () => window.clearTimeout(timer);
+  }, [open, mounted]);
+
+  // Synchronously keep menu inside viewport edges on any screen size (no off-screen clipping)
+  useLayoutEffect(() => {
+    if (!open || !mounted) return;
+    const triggerEl = triggerRef.current;
+    const menuEl = menuRef.current;
+    if (!triggerEl || !menuEl) return;
+
+    const pad = 12;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const tRect = triggerEl.getBoundingClientRect();
+    const mWidth = menuEl.offsetWidth || 232;
+    const mHeight = Math.min(menuEl.scrollHeight || 220, 460);
+
+    let nextAlign = align;
+    if (nextAlign === "right" && tRect.right - mWidth < pad && tRect.left + mWidth <= vw - pad) {
+      nextAlign = "left";
+    } else if (nextAlign === "left" && tRect.left + mWidth > vw - pad && tRect.right - mWidth >= pad) {
+      nextAlign = "right";
+    }
+
+    const projectedLeft = nextAlign === "left" ? tRect.left : tRect.right - mWidth;
+    const projectedRight = projectedLeft + mWidth;
+    let nudge = 0;
+    if (projectedLeft < pad) {
+      nudge = pad - projectedLeft;
+    } else if (projectedRight > vw - pad) {
+      nudge = vw - pad - projectedRight;
+    }
+
+    const spaceBelow = vh - tRect.bottom - pad;
+    const spaceAbove = tRect.top - pad;
+    const shouldFlipUp = spaceBelow < mHeight && spaceAbove > spaceBelow;
+
+    setResolvedAlign(nextAlign);
+    setOpenUp(shouldFlipUp);
+    setShiftX(Math.round(nudge));
+  }, [open, mounted, align]);
 
   useEffect(() => {
     if (!open) return;
@@ -137,15 +192,25 @@ export function FlatPopoverMenu({
         {trigger}
       </button>
 
-      {open && (
+      {mounted && (
         <div
+          ref={menuRef}
           id={menuId}
           role="menu"
+          data-state={open ? "open" : "closed"}
           aria-label={triggerLabel}
           onKeyDown={handleMenuKey}
+          style={shiftX !== 0 ? { marginLeft: shiftX } : undefined}
           className={[
-            "forma-pop-in absolute top-full z-40 mt-2 min-w-[216px] rounded-[24px] bg-surface p-1.5 outline-2 outline-surface-2",
-            align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left",
+            "forma-popover-panel absolute z-40 max-h-[min(460px,68vh)] min-w-[232px] overflow-y-auto overscroll-contain rounded-[24px] bg-surface p-1.5 outline-2 outline-surface-2",
+            openUp ? "bottom-full mb-2" : "top-full mt-2",
+            resolvedAlign === "right"
+              ? openUp
+                ? "right-0 origin-bottom-right"
+                : "right-0 origin-top-right"
+              : openUp
+                ? "left-0 origin-bottom-left"
+                : "left-0 origin-top-left",
           ].join(" ")}
         >
           {items.map((item, idx) => (

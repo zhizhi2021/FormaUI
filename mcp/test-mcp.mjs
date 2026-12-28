@@ -60,7 +60,7 @@ try {
   assert.equal(await resource("forma://skill"), read("skills/forma-glacier-mono/SKILL.md"));
   const all = await call("list_components");
   assert.deepEqual(JSON.parse(await resource("forma://catalog")), all);
-  assert.equal(all.length, 109);
+  assert.equal(all.length, 123);
   const docs = read("skills/forma-glacier-mono/references/components.md");
   const documented = [...docs.matchAll(/^- `(\w+)` — /gm)].map(m => m[1]);
   assert.deepEqual(documented.sort(), [...all.map(e => e.name), "useFormaTheme", "useFormaToast"].sort());
@@ -104,7 +104,7 @@ try {
   assert.equal((await rpc("initialize", { protocolVersion: "unknown" })).protocolVersion, "2025-11-25");
   child.stdin.end();
   assert.deepEqual(await exit, [0, null]);
-  console.log("PASS: MCP lifecycle, 3 resources, 6 tools, 109 components, 12 scenes, audits and error recovery");
+  console.log("PASS: MCP lifecycle, 3 resources, 6 tools, 123 components, 12 scenes, audits and error recovery");
 } finally {
   clearTimeout(timer);
   if (child.exitCode === null) child.kill();

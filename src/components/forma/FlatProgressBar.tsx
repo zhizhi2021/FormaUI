@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { StatusTone } from "./StatusBadge";
 
 export interface FlatProgressBarProps {
@@ -36,6 +37,21 @@ export function FlatProgressBar({
   className = "",
 }: FlatProgressBarProps) {
   const pct = Math.min(100, Math.max(0, Math.round((value / (max || 1)) * 100)));
+  const [renderedPct, setRenderedPct] = useState(0);
+
+  // Animate smoothly from 0% on initial mount and across subsequent updates
+  useEffect(() => {
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setRenderedPct(pct);
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [pct]);
 
   return (
     <div className={`space-y-1.5 ${className}`}>
@@ -52,11 +68,20 @@ export function FlatProgressBar({
 
       <div
         role="progressbar"
-        aria-label={label ?? "进度条"}
+        aria-label={
+          label ??
+          (typeof document !== "undefined" && document.documentElement.lang === "en-US"
+            ? "Progress"
+            : typeof document !== "undefined" && document.documentElement.lang === "ru-RU"
+            ? "Прогресс"
+            : typeof document !== "undefined" && document.documentElement.lang === "zh-TW"
+            ? "進度條"
+            : "进度条")
+        }
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={indeterminate ? undefined : value}
-        className={`w-full overflow-hidden rounded-full bg-surface-2 motion-safe:transition-colors motion-safe:duration-350 motion-safe:ease-atelier ${TRACK_SIZES[size]}`}
+        className={`w-full overflow-hidden rounded-full bg-surface-2 transition-colors duration-350 ease-atelier ${TRACK_SIZES[size]}`}
       >
         {indeterminate ? (
           <div
@@ -64,8 +89,8 @@ export function FlatProgressBar({
           />
         ) : (
           <div
-            style={{ width: `${pct}%` }}
-            className={`h-full rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-350 motion-safe:ease-out-expo ${FILL_TONES[tone]}`}
+            style={{ width: `${renderedPct}%` }}
+            className={`h-full rounded-full transition-[width,background-color] duration-600 ease-out-expo ${FILL_TONES[tone]}`}
           />
         )}
       </div>

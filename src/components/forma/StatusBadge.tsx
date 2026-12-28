@@ -52,7 +52,9 @@ export function StatusBadge({
             />
           )}
           <span
-            className={`relative inline-flex h-1.5 w-1.5 rounded-full ${DOT_CLASSES[tone]}`}
+            className={`relative inline-flex h-1.5 w-1.5 rounded-full ${DOT_CLASSES[tone]} ${
+              pulse ? "forma-pulse-dot" : ""
+            }`}
           />
         </span>
       )}

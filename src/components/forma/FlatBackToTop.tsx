@@ -40,9 +40,7 @@ export function FlatBackToTop({
       onClick={() =>
         window.scrollTo({
           top: 0,
-          behavior: window.matchMedia("(prefers-reduced-motion: no-preference)").matches
-            ? "smooth"
-            : "instant",
+          behavior: "smooth",
         })
       }
       className={`forma-pop-in fixed right-5 bottom-5 z-40 grid h-11 w-11 forma-action cursor-pointer place-items-center rounded-full bg-surface text-ink outline-[3px] outline-bg hover:bg-accent hover:text-accent-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}

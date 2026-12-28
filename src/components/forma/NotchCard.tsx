@@ -37,8 +37,8 @@ export function NotchCard({
               ].join(" ")
             : [
                 "top-0 items-start rounded-bl-[34px] pb-3",
-                "before:pointer-events-none before:absolute before:top-0 before:-left-7 before:z-0 before:h-7 before:w-7 before:rounded-tr-[28px] before:shadow-[10px_-10px_0_10px_var(--bg)] motion-safe:before:transition-shadow motion-safe:before:duration-350 motion-safe:before:ease-atelier",
-                "after:pointer-events-none after:absolute after:right-0 after:-bottom-7 after:z-0 after:h-7 after:w-7 after:rounded-tr-[28px] after:shadow-[10px_-10px_0_10px_var(--bg)] motion-safe:after:transition-shadow motion-safe:after:duration-350 motion-safe:after:ease-atelier",
+                "before:pointer-events-none before:absolute before:top-0 before:-left-7 before:z-0 before:h-7 before:w-7 before:rounded-tr-[28px] before:shadow-[10px_-10px_0_10px_var(--bg)] before:transition-shadow before:duration-350 before:ease-atelier",
+                "after:pointer-events-none after:absolute after:right-0 after:-bottom-7 after:z-0 after:h-7 after:w-7 after:rounded-tr-[28px] after:shadow-[10px_-10px_0_10px_var(--bg)] after:transition-shadow after:duration-350 after:ease-atelier",
               ].join(" "),
         ].join(" ")}
       >
@@ -49,9 +49,9 @@ export function NotchCard({
           aria-label={actionLabel}
           className={[
             "relative z-10 grid h-14 w-14 cursor-pointer place-items-center rounded-full bg-accent text-accent-fg",
-            "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-atelier motion-safe:group-hover:rotate-45 motion-safe:active:scale-92",
+            "transition-transform duration-300 ease-atelier group-hover:rotate-45 active:scale-92",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-            "disabled:cursor-not-allowed disabled:opacity-45 disabled:motion-safe:group-hover:rotate-0 disabled:motion-safe:active:scale-100",
+            "disabled:cursor-not-allowed disabled:opacity-45 disabled:group-hover:rotate-0 disabled:active:scale-100",
           ].join(" ")}
         >
           {action ?? (
@@ -65,7 +65,7 @@ export function NotchCard({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-atelier motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              className="transition-transform duration-300 ease-atelier group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             >
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>

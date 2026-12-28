@@ -41,6 +41,7 @@ export function PillBarChart({
 
   const data = currentRange === "weekly" ? weekly : monthly;
   const max = Math.max(...data.map((d) => d.value), 1);
+  const dataSig = data.map((d) => `${d.label}:${d.value}`).join("|");
 
   const handleRangeChange = (next: "weekly" | "monthly") => {
     if (!isControlled) setInternalRange(next);
@@ -48,22 +49,35 @@ export function PillBarChart({
     onRangeChange?.(next);
   };
 
+  const lang = typeof document !== "undefined" ? document.documentElement.lang : "zh-CN";
+  const rangeAria =
+    lang === "en-US"
+      ? "Time range"
+      : lang === "ru-RU"
+      ? "Период"
+      : lang === "zh-TW"
+      ? "統計週期"
+      : "统计周期";
+  const emptyLabel =
+    lang === "en-US"
+      ? "No chart data yet"
+      : lang === "ru-RU"
+      ? "Нет данных"
+      : lang === "zh-TW"
+      ? "暫無統計資料"
+      : "暂无统计数据";
+
   return (
     <div
-      className={`rounded-card-xl bg-surface p-7 motion-safe:transition-colors motion-safe:duration-300 motion-safe:ease-atelier ${className}`}
+      className={`rounded-card-xl bg-surface p-7 transition-colors duration-300 ease-atelier ${className}`}
     >
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="font-mono text-[10px] tracking-widest text-ink-3 uppercase">
-            Metrics / Pill Bar
-          </span>
-          <h3 className="mt-1 text-lg font-semibold tracking-tight text-ink">
-            {title}
-          </h3>
-        </div>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-base font-semibold tracking-tight text-ink">
+          {title}
+        </h3>
 
         <SegmentedControl
-          ariaLabel="统计周期"
+          ariaLabel={rangeAria}
           value={currentRange}
           onChange={handleRangeChange}
           options={[
@@ -75,10 +89,11 @@ export function PillBarChart({
 
       {data.length === 0 ? (
         <div className="grid h-44 place-items-center rounded-2xl bg-bg text-xs text-ink-3">
-          暂无统计数据
+          {emptyLabel}
         </div>
       ) : (
         <div
+          key={`${currentRange}-${dataSig}`}
           className="flex h-44 items-end justify-between gap-2 sm:gap-3.5"
           role="group"
           aria-label={title}
@@ -87,9 +102,10 @@ export function PillBarChart({
             const pct = Math.max((item.value / max) * 100, 12);
             const isHot =
               activeIdx === idx || (activeIdx === null && item.value === max);
+            const delayMs = Math.min(idx * 32, 320);
             return (
               <button
-                key={item.label}
+                key={`${currentRange}-${item.label}`}
                 type="button"
                 aria-label={`${item.label}: ${item.value}${unit}`}
                 onMouseEnter={() => setActiveIdx(idx)}
@@ -102,15 +118,15 @@ export function PillBarChart({
                 <span className="relative h-5 w-full">
                   <span
                     className={[
-                      "absolute top-0 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums motion-safe:transition-[opacity,transform,translate,scale,rotate] motion-safe:duration-200",
+                      "absolute top-0 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums transition-[opacity,transform] duration-200 ease-atelier",
                       idx === 0
                         ? "left-0"
                         : idx === data.length - 1
                           ? "right-0"
                           : "left-1/2 -translate-x-1/2",
                       isHot
-                        ? "bg-surface-2 text-ink opacity-100 motion-safe:scale-100"
-                        : "text-ink-3 opacity-0 motion-safe:scale-95",
+                        ? "translate-y-0 scale-100 bg-surface-2 text-ink opacity-100"
+                        : "translate-y-1 scale-95 text-ink-3 opacity-0",
                     ].join(" ")}
                   >
                     {item.value}
@@ -122,16 +138,17 @@ export function PillBarChart({
                   <span
                     style={{
                       height: `${pct}%`,
+                      animationDelay: `${delayMs}ms`,
                     }}
                     className={[
-                      "block w-full max-w-[34px] rounded-full motion-safe:transition-[height,background-color] motion-safe:duration-400 motion-safe:ease-atelier",
+                      "forma-bar-rise block w-full max-w-[34px] rounded-full transition-colors duration-250 ease-atelier",
                       isHot ? "bg-accent" : "bg-surface-2",
                     ].join(" ")}
                   />
                 </span>
 
                 <span
-                  className={`text-[11px] font-medium motion-safe:transition-colors ${
+                  className={`text-[11px] font-medium transition-colors duration-200 ${
                     isHot ? "text-ink" : "text-ink-3"
                   }`}
                 >

@@ -50,9 +50,9 @@ export function PillButton({
       aria-busy={loading || undefined}
       className={[
         "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap",
-        "motion-safe:transition-[color,background-color,opacity,transform,translate,scale,rotate] motion-safe:duration-250 motion-safe:ease-spring motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.95]",
+        "transition-[color,background-color,opacity,transform,translate,scale,rotate] duration-250 ease-spring hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.95]",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-        "disabled:cursor-not-allowed disabled:opacity-45 disabled:motion-safe:hover:translate-y-0 disabled:motion-safe:active:scale-100",
+        "disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0 disabled:active:scale-100",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,

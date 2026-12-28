@@ -12,6 +12,8 @@ export interface DataColumn<T extends { id: string }> {
   sortable?: boolean;
   sortValue?: (row: T) => string | number;
   render: (row: T) => ReactNode;
+  /** Hide this column in the default compact mobile card view (<640px) */
+  mobileHidden?: boolean;
   className?: string;
 }
 
@@ -28,6 +30,10 @@ export interface FlatDataTableProps<T extends { id: string }> {
   selectedIds?: string[];
   onSelectedIdsChange?: (ids: string[]) => void;
   emptyText?: string;
+  /** On small screens (<640px), automatically stack each row as a compact card */
+  mobileCard?: boolean;
+  /** Custom compact card renderer for mobile (<640px) */
+  renderMobileCard?: (row: T) => ReactNode;
   className?: string;
 }
 
@@ -49,6 +55,8 @@ export function FlatDataTable<T extends { id: string }>({
   selectedIds: controlledSelected,
   onSelectedIdsChange,
   emptyText = "没有匹配的记录",
+  mobileCard = true,
+  renderMobileCard,
   className = "",
 }: FlatDataTableProps<T>) {
   const [sortKey, setSortKey] = useState<string | null>(defaultSortKey ?? null);
@@ -142,15 +150,62 @@ export function FlatDataTable<T extends { id: string }>({
     }
   };
 
+  if (visibleRows.length === 0) {
+    return (
+      <div className={className}>
+        <SculptedEmptyState compact title={emptyText} />
+      </div>
+    );
+  }
+
   return (
     <div className={`space-y-4 ${className}`}>
+      {mobileCard && (
+        <div className="space-y-2.5 sm:hidden" role="region" aria-label={ariaLabel}>
+          {visibleRows.map((row) => {
+            const checked = currentSelected.includes(row.id);
+            const mobileCols = columns.filter((c) => !c.mobileHidden);
+            return (
+              <div
+                key={row.id}
+                className={`rounded-[18px] p-3.5 motion-safe:transition-colors ${
+                  checked ? "bg-surface-2" : "bg-bg"
+                }`}
+              >
+                {renderMobileCard ? (
+                  renderMobileCard(row)
+                ) : (
+                  <dl className="divide-y divide-surface-2/60">
+                    {mobileCols.map((col) => (
+                      <div
+                        key={col.key}
+                        className="flex items-center justify-between gap-3 py-1.5 first:pt-0 last:pb-0"
+                      >
+                        <dt className="shrink-0 text-[11px] font-medium text-ink-3">
+                          {col.label}
+                        </dt>
+                        <dd className="min-w-0 text-right text-xs text-ink">
+                          {col.render(row)}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       <div
         role="region"
         aria-label={ariaLabel}
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className={`${
+          mobileCard ? "hidden sm:block " : ""
+        }overflow-x-auto rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
       >
-        <table className="w-full min-w-[600px] border-separate border-spacing-y-2 text-left">
+        <table className="w-full border-separate border-spacing-y-2 text-left">
           <thead>
             <tr>
               {selectable && (
@@ -282,7 +337,20 @@ export function FlatDataTable<T extends { id: string }>({
           page={safePage}
           totalPages={totalPages}
           onPageChange={setPage}
-          summary={`共 ${sortedRows.length} 项 · 第 ${safePage} / ${totalPages} 页`}
+          summary={(() => {
+            const lang =
+              typeof document !== "undefined" ? document.documentElement.lang : "zh-CN";
+            if (lang === "en-US") {
+              return `${sortedRows.length} items · Page ${safePage} / ${totalPages}`;
+            }
+            if (lang === "ru-RU") {
+              return `${sortedRows.length} шт. · Стр. ${safePage} / ${totalPages}`;
+            }
+            if (lang === "zh-TW") {
+              return `共 ${sortedRows.length} 項 · 第 ${safePage} / ${totalPages} 頁`;
+            }
+            return `共 ${sortedRows.length} 项 · 第 ${safePage} / ${totalPages} 页`;
+          })()}
           className="border-t border-surface-2 pt-4"
         />
       )}

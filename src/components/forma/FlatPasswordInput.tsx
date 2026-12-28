@@ -22,22 +22,53 @@ function scorePassword(pwd: string): 0 | 1 | 2 | 3 | 4 {
   return Math.min(4, Math.max(1, score)) as 1 | 2 | 3 | 4;
 }
 
-const STRENGTH_META: Record<
-  0 | 1 | 2 | 3 | 4,
-  { label: string; bar: string; text: string }
-> = {
-  0: { label: "未输入", bar: "bg-surface-2", text: "text-ink-3" },
-  1: { label: "较弱", bar: "bg-danger", text: "text-danger" },
-  2: { label: "一般", bar: "bg-warn", text: "text-warn" },
-  3: { label: "良好", bar: "bg-accent", text: "text-accent" },
-  4: { label: "很强", bar: "bg-ok", text: "text-ok" },
+function getPasswordUi() {
+  const lang = typeof document !== "undefined" ? document.documentElement.lang : "zh-CN";
+  if (lang === "en-US") {
+    return {
+      labels: ["Empty", "Weak", "Fair", "Good", "Strong"] as const,
+      placeholder: "Enter password…",
+      show: "Show password",
+      hide: "Hide password",
+    };
+  }
+  if (lang === "ru-RU") {
+    return {
+      labels: ["Не введён", "Слабый", "Средний", "Хороший", "Надёжный"] as const,
+      placeholder: "Введите пароль…",
+      show: "Показать пароль",
+      hide: "Скрыть пароль",
+    };
+  }
+  if (lang === "zh-TW") {
+    return {
+      labels: ["未輸入", "較弱", "一般", "良好", "很強"] as const,
+      placeholder: "輸入密碼…",
+      show: "顯示密碼",
+      hide: "隱藏密碼",
+    };
+  }
+  return {
+    labels: ["未输入", "较弱", "一般", "良好", "很强"] as const,
+    placeholder: "输入密码…",
+    show: "显示密码",
+    hide: "隐藏密码",
+  };
+}
+
+const STRENGTH_STYLE: Record<0 | 1 | 2 | 3 | 4, { bar: string; text: string }> = {
+  0: { bar: "bg-surface-2", text: "text-ink-3" },
+  1: { bar: "bg-danger", text: "text-danger" },
+  2: { bar: "bg-warn", text: "text-warn" },
+  3: { bar: "bg-accent", text: "text-accent" },
+  4: { bar: "bg-ok", text: "text-ok" },
 };
 
 export function FlatPasswordInput({
   label,
   value,
   onChange,
-  placeholder = "输入密码…",
+  placeholder,
   showStrength = true,
   hint,
   error,
@@ -47,7 +78,9 @@ export function FlatPasswordInput({
   const id = useId();
   const [visible, setVisible] = useState(false);
   const strength = scorePassword(value);
-  const meta = STRENGTH_META[strength];
+  const ui = getPasswordUi();
+  const meta = { ...STRENGTH_STYLE[strength], label: ui.labels[strength] };
+  const resolvedPlaceholder = placeholder ?? ui.placeholder;
 
   return (
     <div className={`space-y-2 ${className}`}>
@@ -74,7 +107,7 @@ export function FlatPasswordInput({
           type={visible ? "text" : "password"}
           disabled={disabled}
           value={value}
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
           aria-invalid={Boolean(error)}
           onChange={(e) => onChange(e.target.value)}
           className="w-full min-w-0 bg-transparent text-sm text-ink placeholder:text-ink-3 outline-none"
@@ -83,7 +116,7 @@ export function FlatPasswordInput({
         <button
           type="button"
           disabled={disabled}
-          aria-label={visible ? "隐藏密码" : "显示密码"}
+          aria-label={visible ? ui.hide : ui.show}
           aria-pressed={visible}
           onClick={() => setVisible((v) => !v)}
           className="grid h-8 w-8 shrink-0 forma-action cursor-pointer place-items-center rounded-full bg-surface text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed"

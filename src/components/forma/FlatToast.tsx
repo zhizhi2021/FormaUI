@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { StatusTone } from "./StatusBadge";
 
 export interface FlatToastItem {
@@ -73,9 +74,11 @@ export function useFormaToast() {
   const push = useCallback((input: FlatToastInput) => {
     seqRef.current += 1;
     const id = `forma-toast-${seqRef.current}`;
+    const defaultDuration =
+      input.tone === "danger" || input.tone === "warn" ? 4500 : 3200;
     const next: FlatToastItem = {
       tone: "neutral",
-      duration: 3200,
+      duration: defaultDuration,
       ...input,
       id,
     };
@@ -304,21 +307,29 @@ export function FlatToastViewport({
     return () => window.clearTimeout(timer);
   }, [active, paused, onDismiss]);
 
-  if (!active) return null;
+  if (!active || typeof document === "undefined") return null;
 
   const tone = active.tone ?? "neutral";
   const posClass = position === "top" ? "top-4 sm:top-[76px]" : "bottom-5";
 
-  return (
+  return createPortal(
     <div
       aria-live="polite"
       aria-relevant="additions text"
-      className={`pointer-events-none fixed ${posClass} left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 justify-center ${className}`}
+      className={`pointer-events-none fixed ${posClass} left-1/2 z-[70] flex w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 justify-center ${className}`}
     >
       <div
         key={active.id}
         role="status"
-        title="点击关闭"
+        title={
+          document.documentElement.lang === "en-US"
+            ? "Click to dismiss"
+            : document.documentElement.lang === "ru-RU"
+            ? "Нажмите, чтобы закрыть"
+            : document.documentElement.lang === "zh-TW"
+            ? "點擊關閉"
+            : "点击关闭"
+        }
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onClick={(e) => {
@@ -360,6 +371,7 @@ export function FlatToastViewport({
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

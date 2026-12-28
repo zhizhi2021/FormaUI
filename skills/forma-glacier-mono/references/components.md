@@ -16,6 +16,8 @@ Import named exports from `./components/forma` inside `src/`.
 - `StatusBadge` — Show a semantic state with optional dot
 - `FlatSkeleton` — Reserve space while content loads
 - `FormaLoader` — Indicate indeterminate work
+- `FormaViewTransition` — Animate directional forward, back, or fade view transitions on key change
+- `FormaStaggerItem` — Apply staggered card and list entrance delays with crisp easing
 
 ## sculpted
 
@@ -34,6 +36,12 @@ Import named exports from `./components/forma` inside `src/`.
 - `SplitPillCard` — Divide a capsule into two regions
 - `BookmarkTabCard` — Mark a card with a bookmark tab
 - `VaultFolderStack` — Layer folders to organize collections
+- `SculptedCornerMotif` — Add an animated edge-bleeding geometric corner accent to a card
+- `SculptedVoucherPass` — Display a kinetic perforated voucher pass with shimmer sweep
+- `SculptedRadarBeacon` — Show an online pulsing or offline dashed circular node beacon
+- `SculptedIdentityShield` — Render a biometric shield emblem with counter-rotating orbital rings
+- `SculptedScanReceipt` — Render a floating receipt glyph with a live scan beam
+- `SculptedActivityBubble` — Render a support chat beacon with animated bouncing dots
 
 ## forms
 
@@ -87,6 +95,8 @@ Import named exports from `./components/forma` inside `src/`.
 - `FlatDiffViewer` — Compare removed and added lines
 - `FlatDescriptionList` — Pair field labels with values
 - `FlatProgressBar` — Show linear completion
+- `FlatQrCode` — Render an offline-capable local ISO-18004 scannable QR code
+- `AnimatedMetric` — Smoothly animate currency, byte, or count transitions with tabular numerals
 
 ## navigation
 
@@ -124,6 +134,10 @@ Import named exports from `./components/forma` inside `src/`.
 - `SculptedMediaPlayer` — Control media playback
 - `FlatImageLightbox` — Inspect an enlarged image
 - `FormaIllustration` — Render a named vector scene
+- `SculptedGlobeCard` — Render a draggable 3D real-continent micro-dot rotating Earth globe
+- `SculptedWorldDotMap` — Render a spring-physics world dot-matrix map with breathing zones and hub markers
+- `SculptedInfinityCard` — Render a 3D micro-dot flowing infinity ribbon with orbiting signal beads
+- `SculptedWaveFieldCard` — Render a 3D undulating micro-dot wave topography canvas with hover ripple lift
 
 ## rewards
 

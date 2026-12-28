@@ -13,6 +13,8 @@ export interface FlatSidebarNavProps {
   items: SidebarNavItem[];
   activeId: string;
   onChange: (id: string) => void;
+  collapsed?: boolean;
+  onCollapsedChange?: (next: boolean) => void;
   defaultCollapsed?: boolean;
   className?: string;
 }
@@ -22,40 +24,79 @@ export function FlatSidebarNav({
   items,
   activeId,
   onChange,
+  collapsed: controlledCollapsed,
+  onCollapsedChange,
   defaultCollapsed = false,
   className = "",
 }: FlatSidebarNavProps) {
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
+  const collapsed =
+    controlledCollapsed !== undefined ? controlledCollapsed : internalCollapsed;
+  const toggleCollapsed = () => {
+    const next = !collapsed;
+    if (controlledCollapsed === undefined) {
+      setInternalCollapsed(next);
+    }
+    onCollapsedChange?.(next);
+  };
 
   const groups = Array.from(new Set(items.map((i) => i.group ?? "")));
+  const lang = typeof document !== "undefined" ? document.documentElement.lang : "zh-CN";
+  const navAria =
+    lang === "en-US"
+      ? "Sidebar navigation"
+      : lang === "ru-RU"
+      ? "Боковая навигация"
+      : lang === "zh-TW"
+      ? "側邊導覽"
+      : "侧边导航";
+  const toggleAria =
+    lang === "en-US"
+      ? collapsed
+        ? "Expand sidebar"
+        : "Collapse sidebar"
+      : lang === "ru-RU"
+      ? collapsed
+        ? "Развернуть меню"
+        : "Свернуть меню"
+      : lang === "zh-TW"
+      ? collapsed
+        ? "展開側邊欄"
+        : "收起側邊欄"
+      : collapsed
+      ? "展开侧边栏"
+      : "收起侧边栏";
 
   return (
     <aside
-      aria-label="侧边导航"
+      aria-label={navAria}
+      data-collapsed={collapsed ? "true" : "false"}
       className={[
-        "flex flex-col justify-between gap-4 rounded-[28px] bg-bg p-3 motion-safe:transition-[width,background-color] motion-safe:duration-250 motion-safe:ease-out-expo",
-        collapsed ? "w-[68px]" : "w-full sm:w-56",
+        "flex flex-col justify-between gap-4 overflow-hidden rounded-[28px] bg-bg p-3 transition-[width,background-color] duration-300 ease-atelier",
+        collapsed ? "w-[68px]" : "w-[224px]",
         className,
       ].join(" ")}
     >
       <div className="space-y-4">
-        <div
-          className={`flex items-center gap-2 px-1.5 pt-0.5 ${
-            collapsed ? "justify-center" : "justify-between"
-          }`}
-        >
-          {!collapsed && (
-            <span className="flex items-center gap-2 text-xs font-semibold text-ink">
-              <span className="h-2 w-2 rounded-full bg-accent" />
-              {brand}
-            </span>
-          )}
+        <div className="flex items-center justify-between px-1.5 pt-0.5">
+          <div
+            className={[
+              "flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap text-xs font-semibold text-ink transition-[opacity,transform,max-width] duration-250 ease-atelier",
+              collapsed
+                ? "pointer-events-none max-w-0 -translate-x-2 opacity-0"
+                : "max-w-[140px] translate-x-0 opacity-100",
+            ].join(" ")}
+          >
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+            <span className="truncate">{brand}</span>
+          </div>
+
           <button
             type="button"
-            aria-label={collapsed ? "展开侧边栏" : "收起侧边栏"}
+            aria-label={toggleAria}
             aria-expanded={!collapsed}
-            onClick={() => setCollapsed((v) => !v)}
-            className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full bg-surface text-ink-2 motion-safe:transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            onClick={toggleCollapsed}
+            className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full bg-surface text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg
               width="14"
@@ -67,12 +108,11 @@ export function FlatSidebarNav({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className={`motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring ${
-                collapsed ? "motion-safe:rotate-180" : ""
+              className={`transition-transform duration-300 ease-atelier ${
+                collapsed ? "rotate-180" : "rotate-0"
               }`}
             >
-              <path className={collapsed ? "motion-reduce:hidden" : undefined} d="M15 18l-6-6 6-6" />
-              {collapsed && <path className="motion-safe:hidden" d="M9 18l6-6-6-6" />}
+              <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
         </div>
@@ -80,8 +120,16 @@ export function FlatSidebarNav({
         <nav className="space-y-3">
           {groups.map((grp) => (
             <div key={grp || "default"} className="space-y-1">
-              {grp && !collapsed && (
-                <div className="px-3 pb-0.5 font-mono text-[10px] tracking-widest text-ink-3 uppercase">
+              {grp && (
+                <div
+                  aria-hidden={collapsed}
+                  className={[
+                    "overflow-hidden whitespace-nowrap px-3 font-mono text-[10px] tracking-widest text-ink-3 uppercase transition-[opacity,max-height,margin,transform] duration-250 ease-atelier",
+                    collapsed
+                      ? "pointer-events-none mb-0 max-h-0 -translate-x-2 opacity-0"
+                      : "mb-0.5 max-h-6 translate-x-0 opacity-100",
+                  ].join(" ")}
+                >
                   {grp}
                 </div>
               )}
@@ -98,28 +146,38 @@ export function FlatSidebarNav({
                       aria-current={active ? "page" : undefined}
                       onClick={() => onChange(item.id)}
                       className={[
-                        "group flex w-full cursor-pointer items-center rounded-full py-2 text-xs font-semibold motion-safe:transition-[background-color,color,transform,translate,scale,rotate] motion-safe:duration-250 motion-safe:ease-spring motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                        collapsed
-                          ? "justify-center px-0"
-                          : "justify-between gap-2 px-3",
+                        "group flex w-full cursor-pointer items-center overflow-hidden rounded-full py-2 pl-[14px] pr-3 text-xs font-semibold transition-[background-color,color,transform] duration-250 ease-atelier active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         active
                           ? "bg-accent text-accent-fg"
                           : "text-ink-2 hover:bg-surface hover:text-ink",
                       ].join(" ")}
                     >
-                      <span className="flex min-w-0 items-center gap-2.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5">
-                        <span className="shrink-0">{item.icon}</span>
-                        {!collapsed && (
-                          <span className="truncate">{item.label}</span>
-                        )}
-                      </span>
-                      {!collapsed && item.badge !== undefined && (
+                      <span className="flex min-w-0 flex-1 items-center">
+                        <span className="grid h-4 w-4 shrink-0 place-items-center transition-transform duration-200 group-hover:translate-x-0.5">
+                          {item.icon}
+                        </span>
                         <span
-                          className={`rounded-full px-2 py-0.5 font-mono text-[10px] tabular-nums ${
+                          className={[
+                            "truncate whitespace-nowrap transition-[opacity,transform,max-width,margin] duration-250 ease-atelier",
+                            collapsed
+                              ? "pointer-events-none ml-0 max-w-0 -translate-x-2 opacity-0"
+                              : "ml-2.5 max-w-[140px] translate-x-0 opacity-100",
+                          ].join(" ")}
+                        >
+                          {item.label}
+                        </span>
+                      </span>
+                      {item.badge !== undefined && (
+                        <span
+                          className={[
+                            "shrink-0 overflow-hidden rounded-full font-mono text-[10px] tabular-nums transition-[opacity,transform,max-width,padding,margin] duration-250 ease-atelier",
+                            collapsed
+                              ? "pointer-events-none ml-0 max-w-0 px-0 py-0.5 opacity-0 -translate-x-1"
+                              : "ml-2 max-w-[48px] px-2 py-0.5 opacity-100 translate-x-0",
                             active
                               ? "bg-accent-fg/18 text-accent-fg"
-                              : "bg-surface text-ink-2"
-                          }`}
+                              : "bg-surface text-ink-2",
+                          ].join(" ")}
                         >
                           {item.badge}
                         </span>

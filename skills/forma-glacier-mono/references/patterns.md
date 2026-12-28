@@ -67,3 +67,35 @@ export function Rewards({ claim }: { claim: () => void }) {
     ctaLabel="Claim points" onAction={claim} />;
 }
 ```
+
+## Directional View Switching & Kinetic Visuals
+
+```tsx
+import { useState } from "react";
+import {
+  FormaStaggerItem,
+  FormaViewTransition,
+  PillButton,
+  SculptedGlobeCard,
+} from "./components/forma";
+
+export function NetworkOverview({ items }: { items: { id: string; name: string }[] }) {
+  const [selected, setSelected] = useState<string | null>(null);
+  return selected ? (
+    <FormaViewTransition viewKey={selected} direction="forward" className="space-y-4">
+      <PillButton variant="secondary" size="sm" onClick={() => setSelected(null)}>Back</PillButton>
+      <SculptedGlobeCard className="h-[280px]" />
+    </FormaViewTransition>
+  ) : (
+    <FormaViewTransition viewKey="list" direction="back" className="grid gap-3">
+      {items.map((item, idx) => (
+        <FormaStaggerItem key={item.id} index={idx}>
+          <PillButton variant="secondary" onClick={() => setSelected(item.id)}>
+            {item.name}
+          </PillButton>
+        </FormaStaggerItem>
+      ))}
+    </FormaViewTransition>
+  );
+}
+```
