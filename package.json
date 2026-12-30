@@ -11,7 +11,10 @@
     "mcp": "node mcp/server.mjs",
     "mcp:test": "node mcp/test-mcp.mjs",
     "dev": "vite",
+    "dev:xboard": "vite --open /xboard.html",
+    "xboard:server": "node scripts/xboard-dev-server.mjs",
     "build": "tsc --noEmit && vite build",
+    "build:xboard": "tsc --noEmit && vite build --config vite.xboard.config.ts && node scripts/pack-xboard-theme.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

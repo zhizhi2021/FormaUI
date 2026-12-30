@@ -12,19 +12,168 @@ import {
   FormaViewTransition,
   PillButton,
   SculptedActivityBubble,
+  SculptedBentoReveal,
   SculptedCornerMotif,
+  SculptedCountdownFlip,
+  SculptedDialKnob,
+  SculptedElasticTabs,
+  SculptedEqualizerCard,
+  SculptedExpandableSearch,
+  SculptedFlipCounter,
+  SculptedFloatingToolbar,
   SculptedGlobeCard,
+  SculptedHoldButton,
   SculptedIdentityShield,
   SculptedInfinityCard,
+  SculptedLiveBadgeTicker,
+  SculptedMagneticDock,
+  SculptedMarqueeStrip,
+  SculptedMorphButton,
+  SculptedOrbitDeck,
+  SculptedPriorityBoard,
+  SculptedPulseTimeline,
   SculptedRadarBeacon,
+  SculptedRadarScanner,
+  SculptedReactionBar,
   SculptedScanReceipt,
+  SculptedScratchReveal,
+  SculptedSegmentedMeter,
+  SculptedSignalMatrix,
+  SculptedSpeedometerArc,
+  SculptedSpotlightGrid,
+  SculptedStepRibbon,
   SculptedSwitch,
+  SculptedTypewriterBanner,
   SculptedVoucherPass,
   SculptedWaveFieldCard,
   SculptedWorldDotMap,
   SegmentedControl,
   StatusBadge,
 } from "./components/forma";
+
+const DEMO_MARQUEE_ITEMS = [
+  { id: "m1", label: "Forma Glacier & Mono", meta: "148 Components", dotTone: "accent" as const },
+  { id: "m2", label: "0px Pure Flat", meta: "Zero Shadows", dotTone: "ok" as const },
+  { id: "m3", label: "Concentric Geometry", meta: "R_out = R_in + gap", dotTone: "violet" as const },
+  { id: "m4", label: "Native Top-Layer", meta: "<dialog>", dotTone: "warn" as const },
+  { id: "m5", label: "MCP + Agent Skill", meta: "Zero Deps", dotTone: "promo" as const },
+];
+
+const DEMO_ORBIT_CARDS = [
+  {
+    id: "od-1",
+    eyebrow: "01 / TACTILE MOTION",
+    title: "无阴影三层色阶叠放",
+    description: "通过 bg-surface / bg-surface-2 / bg-surface-3 三级冷灰明度步进表现层叠纵深，零 box-shadow 依旧立体通透。",
+    metric: "0px",
+    badge: "纯扁平",
+  },
+  {
+    id: "od-2",
+    eyebrow: "02 / SPRING PHYSICS",
+    title: "克制阻尼弹性曲线",
+    description: "所有悬停放大、翻页数字与按钮形变均采用 4% 轻阻尼 --ease-spring，并严格遵循 prefers-reduced-motion。",
+    metric: "60fps",
+    badge: "顺滑反馈",
+  },
+  {
+    id: "od-3",
+    eyebrow: "03 / KEYBOARD FIRST",
+    title: "点击切牌与方向键导航",
+    description: "支持点击顶层卡片、底部进度胶囊或键盘左右方向键顺位切换，适合新手引导与核心特性轮播。",
+    metric: "← / →",
+    badge: "无障碍",
+  },
+];
+
+const DEMO_RADAR_TARGETS = [
+  { id: "rt1", label: "HK-Edge-01", x: 124, y: 54, latencyMs: 14, throughput: "3.2 Gbps", tone: "ok" as const },
+  { id: "rt2", label: "TYO-Core-04", x: 56, y: 66, latencyMs: 22, throughput: "4.8 Gbps", tone: "accent" as const },
+  { id: "rt3", label: "SG-Relay-02", x: 112, y: 128, latencyMs: 39, throughput: "1.9 Gbps", tone: "warn" as const },
+];
+
+const DEMO_PRIORITY_ITEMS = [
+  { id: "pr1", title: "亚太极速直连（IEPL）", meta: "权重 60% · 14ms" },
+  { id: "pr2", title: "东京多线智能分流", meta: "权重 25% · 22ms" },
+  { id: "pr3", title: "新加坡灾备兜底集群", meta: "权重 15% · 39ms" },
+];
+
+const DEMO_BULK_ITEMS = [
+  { id: "bk1", label: "Q4 算力结算账单", meta: "PDF · 2.4 MB" },
+  { id: "bk2", label: "边缘节点健康快照", meta: "JSON · 418 KB" },
+  { id: "bk3", label: "Forma 148 组件清单", meta: "MD · 92 KB" },
+  { id: "bk4", label: "审计日志签名包", meta: "TAR · 5.1 MB" },
+];
+
+const DEMO_TICKER_ITEMS = [
+  { id: "tk1", tag: "RELEASE", text: "Forma Glacier & Mono 已扩展至 143 个零依赖纯扁平组件", tone: "accent" as const },
+  { id: "tk2", tag: "ONLINE", text: "全球 12 区域边缘节点心跳正常 · 平均延迟 18ms", tone: "ok" as const },
+  { id: "tk3", tag: "PROMO", text: "冬季算力节活动进行中，刮开下方礼码可立减 ¥80", tone: "promo" as const },
+];
+
+const DEMO_SIGNAL_SERVICES = [
+  {
+    id: "svc-api",
+    name: "推理 API 网关（ap-east）",
+    uptime: "99.98%",
+    latencyMs: 18,
+    slots: Array.from({ length: 24 }, (_, i) =>
+      i === 14 ? ("degraded" as const) : ("ok" as const)
+    ),
+  },
+  {
+    id: "svc-mcp",
+    name: "MCP 工具索引服务",
+    uptime: "100.00%",
+    latencyMs: 6,
+    slots: Array.from({ length: 24 }, () => "ok" as const),
+  },
+];
+
+const DEMO_REACTIONS = [
+  { id: "check", label: "赞同", count: 42, reacted: true },
+  { id: "star", label: "收藏", count: 19 },
+  { id: "spark", label: "丝滑", count: 27 },
+  { id: "rocket", label: "推进", count: 11 },
+];
+
+const DEMO_SPOTLIGHT_TILES = [
+  { id: "sp1", tag: "01 / DIAL", title: "阻尼旋钮控制", description: "支持垂直拖拽与方向键调节", metric: "270°" },
+  { id: "sp2", tag: "02 / GAUGE", title: "弹性指针仪表", description: "与旋钮实时同步并切换语义色", metric: "500ms" },
+  { id: "sp3", tag: "03 / SEARCH", title: "伸缩胶囊搜索", description: "点击展开宽度与快捷联想标签", metric: "ESC" },
+  { id: "sp4", tag: "04 / REACT", title: "微弹互动计数", description: "点击触发 +1 轻盈上浮动效", metric: "+1" },
+];
+
+const DEMO_STEP_RIBBON = [
+  { id: "s1", title: "拉取镜像", subtitle: "sha256:9f4a 校验通过" },
+  { id: "s2", title: "灰度放量", subtitle: "已切流 25% 亚太边缘节点" },
+  { id: "s3", title: "健康探测", subtitle: "P99 延迟 18ms · 0 报错" },
+  { id: "s4", title: "全量上线", subtitle: "自动归档旧版本快照" },
+];
+
+const INITIAL_PULSE_EVENTS = [
+  {
+    id: "pe-3",
+    title: "Tokyo-02 节点自动扩容完成",
+    detail: "新增 4 × H100 实例并加入推理负载均衡池",
+    time: "刚刚",
+    tone: "ok" as const,
+  },
+  {
+    id: "pe-2",
+    title: "边缘网关流量峰值预警",
+    detail: "ap-east-1 入口并发突破 4,200 req/s",
+    time: "2 分钟前",
+    tone: "warn" as const,
+  },
+  {
+    id: "pe-1",
+    title: "Forma MCP 索引热更新",
+    detail: "已同步 133 个组件 Props 与 12 场景等轴测目录",
+    time: "6 分钟前",
+    tone: "accent" as const,
+  },
+];
 
 const DEMO_DRILL_ITEMS = [
   {
@@ -57,6 +206,15 @@ export function KineticEffectsShowcase() {
   const [voucherActive, setVoucherActive] = useState(true);
   const [beaconOnline, setBeaconOnline] = useState(true);
   const [metricSeed, setMetricSeed] = useState(0);
+  const [dockId, setDockId] = useState("home");
+  const [flipValue, setFlipValue] = useState(12840);
+  const [marqueeDir, setMarqueeDir] = useState<"left" | "right">("left");
+  const [stepIdx, setStepIdx] = useState(1);
+  const [holdCount, setHoldCount] = useState(0);
+  const [pulseEvents, setPulseEvents] = useState(INITIAL_PULSE_EVENTS);
+  const [pulseSeq, setPulseSeq] = useState(4);
+  const [dialValue, setDialValue] = useState(64);
+  const [searchPick, setSearchPick] = useState("");
   const [qrText, setQrText] = useState("https://forma.design/glacier-mono");
   const [activeDrillId, setActiveDrillId] = useState<string | null>(null);
   const [returningToList, setReturningToList] = useState(false);
@@ -435,31 +593,31 @@ export function KineticEffectsShowcase() {
             </div>
 
             <div className="space-y-2.5 rounded-[18px] bg-bg p-3.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-ink-3">AnimatedMetric · 金额</span>
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="whitespace-nowrap text-ink-3">金额 · Currency</span>
                 <AnimatedMetric
                   value={sampleCents}
                   mode="currency"
-                  className="text-sm font-bold text-accent"
+                  className="whitespace-nowrap text-sm font-bold text-accent"
                 />
               </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-ink-3">AnimatedMetric · 流量</span>
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="whitespace-nowrap text-ink-3">流量 · Bytes</span>
                 <AnimatedMetric
                   value={sampleBytes}
                   mode="bytes"
                   delayMs={60}
-                  className="text-sm font-bold text-ink"
+                  className="whitespace-nowrap text-sm font-bold text-ink"
                 />
               </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-ink-3">AnimatedMetric · 计数</span>
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="whitespace-nowrap text-ink-3">计数 · Count</span>
                 <AnimatedMetric
                   value={sampleCount}
                   mode="count"
                   suffix=" 台"
                   delayMs={120}
-                  className="text-sm font-bold text-ok"
+                  className="whitespace-nowrap text-sm font-bold text-ok"
                 />
               </div>
               <PillButton
@@ -472,6 +630,470 @@ export function KineticEffectsShowcase() {
               </PillButton>
             </div>
           </FlatCard>
+        </div>
+
+        {/* Batch 15: 5 New Interactive Kinetic Components */}
+        <div className="space-y-5 pt-2">
+          <SculptedMarqueeStrip
+            items={DEMO_MARQUEE_ITEMS}
+            direction={marqueeDir}
+            speed="normal"
+            ariaLabel="Forma 特性动态跑马灯"
+          />
+
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+            {/* Left Column: Magnetic Dock Card + Morph Button Card */}
+            <div className="grid gap-5 lg:col-span-6">
+              <FlatCard
+                variant="surface"
+                radius="xl"
+                padding="lg"
+                className="space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold tracking-widest text-ink-3 uppercase">
+                      SculptedMagneticDock
+                    </span>
+                    <h3 className="mt-0.5 text-base font-semibold text-ink">
+                      磁吸邻域缩放悬浮坞
+                    </h3>
+                  </div>
+                  <StatusBadge tone="accent" size="sm">
+                    当前 · {dockId}
+                  </StatusBadge>
+                </div>
+
+                <div className="flex justify-center rounded-[22px] bg-bg px-3 pt-10 pb-5">
+                  <SculptedMagneticDock
+                    activeId={dockId}
+                    onSelect={setDockId}
+                    items={[
+                      {
+                        id: "home",
+                        label: "总览工作台",
+                        icon: (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        id: "nodes",
+                        label: "全球节点",
+                        badge: 4,
+                        icon: (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        id: "rewards",
+                        label: "营销礼盒",
+                        icon: (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <rect x="3" y="8" width="18" height="4" rx="1" />
+                            <path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        id: "terminal",
+                        label: "MCP 工具",
+                        icon: (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M4 17l6-5-6-5M12 19h8" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        id: "settings",
+                        label: "系统偏好",
+                        icon: (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                          </svg>
+                        ),
+                      },
+                    ]}
+                  />
+                </div>
+              </FlatCard>
+
+              <FlatCard
+                variant="surface"
+                radius="xl"
+                padding="lg"
+                className="space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold tracking-widest text-ink-3 uppercase">
+                      SculptedMorphButton
+                    </span>
+                    <h4 className="mt-0.5 text-base font-semibold text-ink">
+                      多态形变胶囊按钮（成功 / 抖动报错）
+                    </h4>
+                  </div>
+                  <SegmentedControl<"left" | "right">
+                    ariaLabel="切换跑马灯方向"
+                    size="sm"
+                    value={marqueeDir}
+                    onChange={setMarqueeDir}
+                    options={[
+                      { value: "left", label: "← 左滑" },
+                      { value: "right", label: "右滑 →" },
+                    ]}
+                  />
+                </div>
+
+                <p className="text-xs leading-relaxed text-ink-2">
+                  单钮平滑形变过渡 idle → loading → success / error，成功态绘制对勾，失败态轻水平抖动并自动复位。
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <SculptedMorphButton
+                    idleLabel="发布到生产环境"
+                    loadingLabel="正在校验构建…"
+                    successLabel="发布成功"
+                    onTrigger={() =>
+                      new Promise<boolean>((resolve) =>
+                        window.setTimeout(() => resolve(true), 850)
+                      )
+                    }
+                  />
+                  <SculptedMorphButton
+                    size="sm"
+                    idleLabel="模拟校验失败"
+                    loadingLabel="校验中…"
+                    errorLabel="签名校验失败"
+                    onTrigger={() =>
+                      new Promise<boolean>((resolve) =>
+                        window.setTimeout(() => resolve(false), 700)
+                      )
+                    }
+                  />
+                </div>
+              </FlatCard>
+            </div>
+
+            {/* Flip Counter + Orbit Card Deck */}
+            <div className="grid gap-5 lg:col-span-6">
+              <FlatCard
+                variant="surface"
+                radius="xl"
+                padding="lg"
+                className="space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold tracking-widest text-ink-3 uppercase">
+                      SculptedFlipCounter
+                    </span>
+                    <h3 className="mt-0.5 text-base font-semibold text-ink">
+                      纯扁平机械翻页数字牌
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <PillButton
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setFlipValue((v) => v + 137)}
+                    >
+                      +137
+                    </PillButton>
+                    <PillButton
+                      size="sm"
+                      variant="primary"
+                      onClick={() => setFlipValue((v) => v + 1024)}
+                    >
+                      +1,024
+                    </PillButton>
+                  </div>
+                </div>
+
+                <SculptedFlipCounter
+                  value={flipValue}
+                  prefix="¥"
+                  suffix="CNY"
+                  tone="accent"
+                  size="md"
+                  label="今日实时成交额"
+                />
+              </FlatCard>
+
+              <SculptedOrbitDeck
+                cards={DEMO_ORBIT_CARDS}
+                ariaLabel="Forma 动效特性层叠卡片堆"
+              />
+            </div>
+          </div>
+
+          {/* Batch 16: Step Ribbon, Hold-to-Confirm, Sliding Shutter, Equalizer & Live Pulse Stream */}
+          <SculptedStepRibbon
+            steps={DEMO_STEP_RIBBON}
+            activeIndex={stepIdx}
+            onStepChange={setStepIdx}
+            ariaLabel="生产发布流体步骤条"
+          />
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div className="grid gap-5 lg:col-span-5">
+              <SculptedEqualizerCard
+                tone="accent"
+                defaultPreset="normal"
+              />
+
+              <FlatCard
+                variant="surface"
+                radius="xl"
+                padding="lg"
+                className="space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold tracking-widest text-ink-3 uppercase">
+                      SculptedHoldButton
+                    </span>
+                    <h4 className="mt-0.5 text-base font-semibold text-ink">
+                      长按确认防误触胶囊
+                    </h4>
+                  </div>
+                  <StatusBadge tone="neutral" size="sm">
+                    已触发 {holdCount} 次
+                  </StatusBadge>
+                </div>
+                <p className="text-xs leading-relaxed text-ink-2">
+                  长按鼠标、触屏或空格键 0.9 秒完成进度填充，提前松手自动回弹取消，替代繁琐的二次确认弹窗。
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <SculptedHoldButton
+                    label="长按销毁临时节点"
+                    holdingLabel="继续按住确认销毁…"
+                    confirmedLabel="节点已安全销毁"
+                    tone="danger"
+                    onConfirm={() => setHoldCount((c) => c + 1)}
+                  />
+                  <SculptedHoldButton
+                    size="sm"
+                    label="长按重置配额"
+                    holdingLabel="蓄力重置中…"
+                    confirmedLabel="配额已重置"
+                    tone="accent"
+                    durationMs={700}
+                    onConfirm={() => setHoldCount((c) => c + 1)}
+                  />
+                </div>
+              </FlatCard>
+            </div>
+
+            <div className="grid gap-5 lg:col-span-7">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <SculptedBentoReveal
+                  eyebrow="Bento Shutter"
+                  title="API 网关吞吐"
+                  metric="99.98%"
+                  frontHint="悬停 / 点击展开"
+                  revealTitle="Quick Action · Gateway"
+                  revealTone="accent"
+                  revealContent={
+                    <div className="space-y-3">
+                      <p className="text-xs leading-relaxed opacity-90">
+                        全部 12 个边缘区域响应正常，平均 TTFB 18ms，支持一键触发灰度切换。
+                      </p>
+                      <div className="flex items-center gap-2 font-mono text-[11px] opacity-85">
+                        <span>HK · 14ms</span>
+                        <span>·</span>
+                        <span>SG · 21ms</span>
+                        <span>·</span>
+                        <span>TYO · 19ms</span>
+                      </div>
+                    </div>
+                  }
+                />
+                <SculptedBentoReveal
+                  eyebrow="Bento Shutter"
+                  title="本月节省算力成本"
+                  metric="¥ 42.8k"
+                  frontHint="悬停 / 点击展开"
+                  revealTitle="Cost Breakdown"
+                  revealTone="bg"
+                  revealContent={
+                    <div className="space-y-2 text-xs text-ink-2">
+                      <div className="flex justify-between">
+                        <span>弹性缩容节省</span>
+                        <span className="font-mono font-semibold text-ok">¥ 28,400</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>竞价实例抵扣</span>
+                        <span className="font-mono font-semibold text-accent">¥ 14,400</span>
+                      </div>
+                    </div>
+                  }
+                />
+              </div>
+
+              <SculptedPulseTimeline
+                events={pulseEvents}
+                onSimulateEvent={() => {
+                  const tones = ["ok", "accent", "warn"] as const;
+                  const tone = tones[pulseSeq % tones.length];
+                  const samples = [
+                    { title: "新加坡节点镜像同步完毕", detail: "v2.4.1 模型权重校验通过（0 丢包）" },
+                    { title: "自动弹性伸缩触发", detail: "推理队列长度回落至 12，平滑释放 2 台空闲节点" },
+                    { title: "高频接口限流保护", detail: "已自动拦截异常突发请求 184 次" },
+                  ];
+                  const pick = samples[pulseSeq % samples.length];
+                  setPulseEvents((prev) => [
+                    {
+                      id: `pe-${pulseSeq}`,
+                      title: pick.title,
+                      detail: pick.detail,
+                      time: "刚刚",
+                      tone,
+                    },
+                    ...prev.slice(0, 3),
+                  ]);
+                  setPulseSeq((n) => n + 1);
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Batch 17: Rotary Dial + Speedometer Arc, Expandable Search + Reaction Bar, Spotlight Grid */}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <SculptedDialKnob
+              value={dialValue}
+              onChange={setDialValue}
+              title="GPU 负载模拟旋钮"
+              className="lg:col-span-4"
+            />
+            <SculptedSpeedometerArc
+              value={dialValue}
+              title="实时负载指针（联动旋钮）"
+              className="lg:col-span-4"
+            />
+            <FlatCard
+              variant="surface"
+              radius="xl"
+              padding="lg"
+              className="flex flex-col justify-between gap-5 lg:col-span-4"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-semibold tracking-widest text-ink-3 uppercase">
+                    SculptedExpandableSearch
+                  </span>
+                  {searchPick && (
+                    <StatusBadge tone="accent" size="sm">
+                      已选 · {searchPick}
+                    </StatusBadge>
+                  )}
+                </div>
+                <SculptedExpandableSearch
+                  onSelectSuggestion={setSearchPick}
+                />
+              </div>
+
+              <div className="space-y-2.5 border-t border-surface-2 pt-4">
+                <span className="block font-mono text-[10px] font-semibold tracking-widest text-ink-3 uppercase">
+                  SculptedReactionBar · 点击触发 +1 上浮
+                </span>
+                <SculptedReactionBar items={DEMO_REACTIONS} />
+              </div>
+            </FlatCard>
+          </div>
+
+          <SculptedSpotlightGrid items={DEMO_SPOTLIGHT_TILES} />
+
+          {/* Batch 18: Vertical Ticker, Typewriter, Scratch Reveal, Elastic Tabs & Signal Matrix */}
+          <SculptedLiveBadgeTicker items={DEMO_TICKER_ITEMS} />
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <SculptedTypewriterBanner
+              phrases={[
+                "保持 0px 纯净扁平",
+                "拥有丝滑弹性微动效",
+                "零依赖即插即用",
+              ]}
+              className="lg:col-span-6"
+            />
+            <SculptedScratchReveal
+              secretCode="FORMA-2026-VIP"
+              className="lg:col-span-6"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <SculptedElasticTabs
+              className="lg:col-span-5"
+              items={[
+                {
+                  id: "motion",
+                  label: "动效体系",
+                  badge: 4,
+                  content: (
+                    <p className="text-xs leading-relaxed text-ink-2">
+                      内置 --ease-atelier、--ease-out-expo、--ease-spring 与 --ease-snappy 四套物理曲线，全量包裹在 prefers-reduced-motion 媒体查询中。
+                    </p>
+                  ),
+                },
+                {
+                  id: "tokens",
+                  label: "语义令牌",
+                  badge: "4×2",
+                  content: (
+                    <p className="text-xs leading-relaxed text-ink-2">
+                      支持 Glacier / Mono 浅深 4 套基础主题与 4 组克制营销语义色，零硬编码十六进制色值。
+                    </p>
+                  ),
+                },
+                {
+                  id: "mcp",
+                  label: "MCP 工具",
+                  badge: 6,
+                  content: (
+                    <p className="text-xs leading-relaxed text-ink-2">
+                      零依赖 Node ESM stdio 服务，实时索引全部 143 个组件 Props、12 场景等轴测插画与代码规范审计器。
+                    </p>
+                  ),
+                },
+              ]}
+            />
+            <SculptedSignalMatrix
+              services={DEMO_SIGNAL_SERVICES}
+              className="lg:col-span-7"
+            />
+          </div>
+
+          {/* Batch 19: Radar Scanner, Split-Flap Countdown, Stepped Meter, Priority Board & Floating Toolbar */}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <SculptedRadarScanner
+              targets={DEMO_RADAR_TARGETS}
+              className="lg:col-span-6"
+            />
+            <div className="grid gap-5 lg:col-span-6">
+              <SculptedCountdownFlip initialSeconds={5432} />
+              <SculptedSegmentedMeter defaultValue={65} />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <SculptedPriorityBoard
+              items={DEMO_PRIORITY_ITEMS}
+              className="lg:col-span-5"
+            />
+            <SculptedFloatingToolbar
+              items={DEMO_BULK_ITEMS}
+              className="lg:col-span-7"
+            />
+          </div>
         </div>
       </FormaSection>
     </div>

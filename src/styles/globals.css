@@ -1585,3 +1585,244 @@ dialog.forma-dialog:focus {
   transform-origin: center;
   animation: formaCompassNeedle 4.5s ease-in-out infinite;
 }
+
+/* ==========================================================================
+   Batch 15 Kinetic Components: FlipCounter, Marquee, MorphButton, OrbitDeck
+   ========================================================================== */
+@keyframes forma-flap-in {
+  0% {
+    transform: perspective(260px) rotateX(-68deg);
+    opacity: 0.35;
+  }
+  100% {
+    transform: perspective(260px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes forma-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes forma-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes forma-morph-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes forma-deck-promote {
+  0% {
+    opacity: 0.55;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-flap-in {
+    transform-origin: center center;
+    animation: forma-flap-in 260ms var(--ease-out-expo) both;
+  }
+
+  .forma-marquee-track-left {
+    animation: forma-marquee-left var(--forma-marquee-duration, 24s) linear infinite;
+  }
+
+  .forma-marquee-track-right {
+    animation: forma-marquee-right var(--forma-marquee-duration, 24s) linear infinite;
+  }
+
+  .forma-marquee-pause:hover .forma-marquee-track-left,
+  .forma-marquee-pause:hover .forma-marquee-track-right,
+  .forma-marquee-pause:focus-within .forma-marquee-track-left,
+  .forma-marquee-pause:focus-within .forma-marquee-track-right {
+    animation-play-state: paused;
+  }
+
+  .forma-morph-shake {
+    animation: forma-morph-shake 360ms var(--ease-atelier) both;
+  }
+
+  .forma-deck-promote {
+    animation: forma-deck-promote 320ms var(--ease-out-expo) both;
+  }
+}
+
+/* ==========================================================================
+   Batch 16 Kinetic Components: Equalizer, PulseTimeline
+   ========================================================================== */
+@keyframes forma-eq-dance {
+  0%,
+  100% {
+    transform: scaleY(0.24);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes forma-stream-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-eq-bar {
+    transform-origin: center bottom;
+    animation: forma-eq-dance var(--forma-eq-dur, 900ms) var(--ease-atelier) infinite;
+  }
+
+  .forma-stream-in {
+    animation: forma-stream-in 300ms var(--ease-out-expo) both;
+  }
+}
+
+/* ==========================================================================
+   Batch 17 Kinetic Components: ReactionBar Float-Up
+   ========================================================================== */
+@keyframes forma-float-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.85);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-float-up {
+    animation: forma-float-up 680ms var(--ease-out-expo) forwards;
+  }
+}
+
+/* ==========================================================================
+   Batch 18 Kinetic Components: Typewriter, Vertical Ticker, Ping Wave
+   ========================================================================== */
+@keyframes forma-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes forma-ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes forma-ping-wave {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scaleY(1.38);
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-caret-blink {
+    animation: forma-caret-blink 960ms step-end infinite;
+  }
+
+  .forma-ticker-in {
+    animation: forma-ticker-in 300ms var(--ease-out-expo) both;
+  }
+
+  .forma-ping-wave {
+    transform-origin: center bottom;
+    animation: forma-ping-wave 480ms var(--ease-spring) both;
+  }
+}
+
+/* ==========================================================================
+   Batch 19 Kinetic Components: Radar Sweep, Reorder Pop, Floating Toolbar
+   ========================================================================== */
+@keyframes forma-reorder-pop {
+  0% {
+    transform: scale(0.975);
+  }
+  55% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes forma-toolbar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .forma-radar-sweep {
+    transform-origin: 90px 90px;
+    animation: forma-spin 3.8s linear infinite;
+  }
+
+  .forma-reorder-pop {
+    animation: forma-reorder-pop 280ms var(--ease-spring) both;
+  }
+
+  .forma-toolbar-rise {
+    animation: forma-toolbar-rise 280ms var(--ease-out-expo) both;
+  }
+}

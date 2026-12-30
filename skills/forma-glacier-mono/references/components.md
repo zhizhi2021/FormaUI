@@ -138,6 +138,31 @@ Import named exports from `./components/forma` inside `src/`.
 - `SculptedWorldDotMap` — Render a spring-physics world dot-matrix map with breathing zones and hub markers
 - `SculptedInfinityCard` — Render a 3D micro-dot flowing infinity ribbon with orbiting signal beads
 - `SculptedWaveFieldCard` — Render a 3D undulating micro-dot wave topography canvas with hover ripple lift
+- `SculptedMagneticDock` — Magnify hovered dock icons and neighbors along a smooth proximity curve
+- `SculptedFlipCounter` — Animate numeric updates with pure-flat split-flap digit tiles
+- `SculptedMarqueeStrip` — Stream seamless infinite status or feature pills with hover pause
+- `SculptedMorphButton` — Morph a pill button cleanly across idle, loading, success, and error states
+- `SculptedOrbitDeck` — Cycle through a 3-layer pure-flat tonal stacked card deck by click or arrow keys
+- `SculptedHoldButton` — Require press-and-hold fill sweep to confirm critical actions without a modal
+- `SculptedBentoReveal` — Glide a pure-flat front shutter curtain up on hover or click to reveal secondary content
+- `SculptedEqualizerCard` — Display a multi-bar harmonic equalizer with live load presets
+- `SculptedStepRibbon` — Expand the active step pill smoothly while compacting sibling steps
+- `SculptedPulseTimeline` — Stream live events with animated top-insertion and status filtering
+- `SculptedDialKnob` — Adjust numeric values with a tactile SVG rotary dial supporting drag, arrows, and presets
+- `SculptedSpeedometerArc` — Visualize live load on a semicircle gauge with a spring-damped rotating needle
+- `SculptedExpandableSearch` — Expand a compact pill into a full search bar with quick suggestion pills
+- `SculptedReactionBar` — Toggle geometric reaction pills with spring pop and floating +1 feedback
+- `SculptedSpotlightGrid` — Highlight the hovered or focused bento tile while softly dimming siblings without shadows
+- `SculptedTypewriterBanner` — Cycle kinetic typewriter headlines with a blinking pill caret and pause/next controls
+- `SculptedScratchReveal` — Wipe away a pure-flat foil curtain by click or swipe to unveil a secret code
+- `SculptedLiveBadgeTicker` — Rotate single-line status or changelog announcements vertically with hover pause
+- `SculptedElasticTabs` — Slide a ResizeObserver-measured spring underline bar cleanly beneath active tabs
+- `SculptedSignalMatrix` — Inspect 24-slot service uptime bars and trigger a staggered wave ping scan
+- `SculptedRadarScanner` — Scan concentric pure-flat SVG radar targets with clickable telemetry blips
+- `SculptedCountdownFlip` — Tick down days, hours, minutes, and seconds on split-flap mechanical cards
+- `SculptedSegmentedMeter` — Click or step through a 20-segment pure-flat energy bar with semantic load zones
+- `SculptedPriorityBoard` — Reorder priority items up or down with rank badges and spring-pop feedback
+- `SculptedFloatingToolbar` — Reveal a rising kinetic bulk-action capsule when selectable items are checked
 
 ## rewards
 

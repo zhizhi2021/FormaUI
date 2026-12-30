@@ -5,10 +5,12 @@ import App from "./App";
 import AuthDemo from "./AuthDemo";
 import DashboardDemo from "./DashboardDemo";
 import AdminDemo from "./AdminDemo";
+import { XboardApp } from "./xboard/XboardApp";
 
-type ViewMode = "dashboard" | "gallery" | "auth" | "admin";
+type ViewMode = "dashboard" | "gallery" | "auth" | "admin" | "xboard";
 
 function readMode(): ViewMode {
+  if (window.location.hash === "#xboard") return "xboard";
   if (window.location.hash === "#admin") return "admin";
   if (window.location.hash === "#gallery") return "gallery";
   if (window.location.hash === "#auth") return "auth";
@@ -59,7 +61,14 @@ function Root() {
     />
   );
 
-  if (mode === "admin") {
+  if (mode === "xboard") {
+    content = (
+      <XboardApp
+        embedded
+        onExitEmbedded={() => switchMode("dashboard")}
+      />
+    );
+  } else if (mode === "admin") {
     content = (
       <AdminDemo
         onOpenDashboard={() => switchMode("dashboard")}
